@@ -1,8 +1,8 @@
-// Shared catalog, sample chapters, and reader state for Our Story
+﻿// Shared catalog, sample chapters, and reader state for Our Story
 window.OurStory = (() => {
   const BOOKS = [
     {
-      id: 'book-01', title: 'Mùa Mưa Ở Phố Cũ', author: 'Nguyễn Minh Khuê', category: 'Tiểu thuyết',
+      id: 'book-01', title: 'Mùa Mưa Ở Phố Cũ', author: 'Nguyễn Minh Khuê', category: 'Đời sống',
       pages: 248, year: 2024, score: 4.9, reads: 18400, hot: false,
       cover: '#ece8df', spine: '#cfc9bc', endpaper: '#1f2a2e',
       tags: ['Đô thị', 'Ký ức', 'Chậm rãi'],
@@ -21,17 +21,17 @@ window.OurStory = (() => {
       ],
       note: 'Những ô cửa sáng đèn trong khu tập thể cũ, nơi các mảnh đời lặng lẽ giao nhau.',
       chapters: [
-        { title: 'Chương 1: Tiếng mưa trên mái ngói', body: [
+        { title: 'Tiếng mưa trên mái ngói', body: [
           'Cơn mưa đầu mùa bao giờ cũng đến mà không báo trước. Mới bốn giờ chiều, bầu trời phía sau dãy nhà tập thể B4 đã sẫm lại như một tờ giấy thấm mực loang. Từ ban công tầng ba, An nghe rõ tiếng hạt nước rơi lách tách lên những chậu dương xỉ khô khốc suốt mấy tuần nắng gắt.',
           'Ở khu phố này, người ta không cần đồng hồ để biết mùa đã đổi. Chỉ cần ngửi thấy mùi vôi ẩm bốc lên từ bức tường rêu cũ, và nghe tiếng bà Tư tầng dưới gọi với lên thu quần áo, là biết những buổi tối dài sắp bắt đầu.',
           'An kéo chiếc ghế gỗ sát vào khung cửa sổ. Trên mặt bàn vẫn còn mở dở cuốn sổ ghi chép của ông nội để lại — những dòng chữ nghiêng đều đặn kể về con hẻm này từ bốn mươi năm trước, khi cây bàng đầu ngõ còn chưa cao quá mái nhà.'
         ]},
-        { title: 'Chương 2: Ô cửa sáng đèn lúc nửa đêm', body: [
+        { title: 'Ô cửa sáng đèn lúc nửa đêm', body: [
           'Đêm thứ ba của đợt mưa, dãy nhà đối diện chỉ còn duy nhất một ô cửa sổ sáng đèn vàng. Đó là phòng của ông Hào, người thợ sửa đồng hồ già đã nghỉ hưu từ mùa đông năm ngoái.',
           'Thỉnh thoảng, bóng ông in lên tấm rèm vải mỏng, cúi xuống một chiếc bàn nhỏ. An luôn tự hỏi ông đang sửa nốt chiếc đồng hồ nào, hay chỉ đang giữ cho căn phòng khỏi chìm vào thứ im lặng quá dày của những đêm mưa kéo dài.',
           'Sáng hôm sau, khi gặp ông ở chân cầu thang, ông chỉ mỉm cười đưa cho An một gói kẹo gừng ấm nóng: "Mưa thế này, đọc sách phải có chút gì cay cay mới đỡ buồn ngủ."'
         ]},
-        { title: 'Chương 3: Những bức tường mỏng', body: [
+        { title: 'Những bức tường mỏng', body: [
           'Sống ở khu tập thể cũ nghĩa là bạn sẽ thuộc lòng nhịp sống của cả tầng lầu mà chẳng cần hỏi thăm. Tiếng máy đánh chữ lách cách của chị nhà báo phòng 302, tiếng đàn guitar bập bùng mỗi tối thứ Sáu từ phòng cậu sinh viên mới chuyển đến.',
           'Ban đầu An thấy phiền, nhưng đến mùa mưa năm nay, cô nhận ra chính những âm thanh nhỏ bé ấy khiến căn hộ hai mươi lăm mét vuông của mình không bao giờ thực sự cô đơn.'
         ]}
@@ -44,91 +44,91 @@ window.OurStory = (() => {
       tags: ['Tuổi trẻ', 'Đời thường', 'Suy niệm'],
       note: 'Những trang viết không chịu thì thầm: ghi chép về tuổi trẻ, sự nổi loạn dịu dàng và lòng can đảm để nói thật.',
       chapters: [
-        { title: 'Phần 1: Chiếc lá đỏ đầu tiên', body: [
+        { title: 'Chiếc lá đỏ đầu tiên', body: [
           'Có những buổi sáng đi ngang qua góc phố quen, ta bỗng dừng lại chỉ vì một chiếc lá bàng chuyển sang màu đỏ đồng nằm nghiêng trên vỉa hè. Không có lý do gì to tát, nhưng khoảnh khắc ấy đủ để nhắc ta rằng một năm nữa lại đang đi qua rất khẽ.',
           'Tuổi hai mươi thường khiến người ta vội vã. Ta sợ mình chậm hơn bạn bè một bước, sợ câu chuyện mình viết ra chưa đủ hay, sợ những lựa chọn của mình chưa đủ rực rỡ.'
         ]},
-        { title: 'Phần 2: Nói thật với chính mình', body: [
+        { title: 'Nói thật với chính mình', body: [
           'Lòng can đảm đôi khi không nằm ở những tuyên ngôn lớn lao. Nó nằm ở việc dám gấp lại một cuốn sách mình không còn thích, dám rời khỏi một cuộc trò chuyện khiến lòng mình cạn kiệt, và dám ngồi xuống viết ra điều mình thực sự nghĩ.',
           'Dưới tán bàng chiều thu, nắng lọc qua kẽ lá thành những đồng xu sáng lấp lánh trên trang giấy trắng.'
         ]},
-        { title: 'Phần 3: Đi chậm lại một nhịp', body: [
+        { title: 'Đi chậm lại một nhịp', body: [
           'Nếu có một điều đáng để học đi học lại suốt đời, đó là cách đi chậm mà không thấy áy náy. Mọi điều tốt đẹp — từ một ấm trà ngon đến một câu văn đọng lại lâu — đều cần thời gian để thấm.'
         ]}
       ]
     },
     {
-      id: 'book-03', title: 'Những Dấu Chân Trên Cát Ướt', author: 'Lê Thảo Vy', category: 'Thơ ca',
+      id: 'book-03', title: 'Những Dấu Chân Trên Cát Ướt', author: 'Lê Thảo Vy', category: 'Cảm hứng',
       pages: 168, year: 2024, score: 4.8, reads: 9800, hot: false,
       cover: '#efe6d4', spine: '#2c4a6e', endpaper: '#d96b38',
       tags: ['Thơ tự do', 'Biển', 'Chia ly'],
       note: 'Tập thơ về những dấu vết nhỏ bé còn sót lại sau mỗi cuộc chia ly — ngắn gọn, sắc nét và ám ảnh.',
       chapters: [
-        { title: 'Bài 1: Thuyền giấy', body: [
-          'Ta gấp một con thuyền bằng trang nhật ký cũ / thả xuống mép nước nơi sóng vừa rút đi / con thuyền không hỏi bờ bên kia ở đâu / chỉ mang theo mùi mực còn hơi ấm.',
-          'Những dấu chân trên cát ướt / chỉ giữ được hình hài trong một nhịp triều lên / nhưng người đi ngang bãi biển chiều ấy / vẫn nhớ mãi tiếng gió thổi qua vai áo.'
+        { title: 'Thuyền giấy', body: [
+          'Ta gấp một con thuyền bằng trang nhật ký cũ, thả xuống mép nước nơi sóng vừa rút đi, con thuyền không hỏi bờ bên kia ở đâu, chỉ mang theo mùi mực còn hơi ấm.',
+          'Những dấu chân trên cát ướt, chỉ giữ được hình hài trong một nhịp triều lên, nhưng người đi ngang bãi biển chiều ấy, vẫn nhớ mãi tiếng gió thổi qua vai áo.'
         ]},
-        { title: 'Bài 2: Khoảng lặng của muối', body: [
-          'Biển không bao giờ giữ lại điều gì quá lâu / trừ vị mặn lắng trên đầu ngón tay / và ánh đèn hải đăng chớp tắt đều đặn / như một lời hứa chưa từng nói thành câu.'
+        { title: 'Khoảng lặng của muối', body: [
+          'Biển không bao giờ giữ lại điều gì quá lâu, trừ vị mặn lắng trên đầu ngón tay, và ánh đèn hải đăng chớp tắt đều đặn, như một lời hứa chưa từng nói thành câu.'
         ]},
-        { title: 'Bài 3: Mùa gió chướng', body: [
-          'Khi gió đổi chiều, cát bay qua bậc cửa / ta học cách cất những cái tên vào ngăn kéo gỗ / không phải để quên / mà để mỗi lần mở ra, mọi thứ vẫn nguyên vẹn như ngày đầu.'
+        { title: 'Mùa gió chướng', body: [
+          'Khi gió đổi chiều, cát bay qua bậc cửa, ta học cách cất những cái tên vào ngăn kéo gỗ, không phải để quên, mà để mỗi lần mở ra, mọi thứ vẫn nguyên vẹn như ngày đầu.'
         ]}
       ]
     },
     {
-      id: 'book-04', title: 'Khu Vườn Sau Giấc Ngủ', author: 'Phạm An Nhiên', category: 'Thơ ca',
+      id: 'book-04', title: 'Khu Vườn Sau Giấc Ngủ', author: 'Phạm An Nhiên', category: 'Cảm hứng',
       pages: 204, year: 2023, score: 4.9, reads: 15600, hot: false,
       cover: '#1f4a3a', spine: '#163629', endpaper: '#efe6d4',
       tags: ['Thiên nhiên', 'Tĩnh lặng', 'Trăng'],
       note: 'Hành trình tìm lại căn tính qua mười hai mùa đi qua những thành phố xa lạ.',
       chapters: [
-        { title: 'Khúc 1: Cánh cổng khép hờ', body: [
-          'Sau mỗi giấc ngủ dài có một khu vườn / cánh cổng sắt phủ đầy dây thường xuân / trăng lưỡi liềm treo thấp ngang vai / soi rõ lối mòn chưa ai đặt chân tới.',
-          'Ở đó, những câu hỏi ban ngày tự động hạ giọng / lá cây biết lắng nghe / và bóng tối cũng dịu dàng như một tấm chăn mỏng.'
+        { title: 'Cánh cổng khép hờ', body: [
+          'Sau mỗi giấc ngủ dài có một khu vườn, cánh cổng sắt phủ đầy dây thường xuân, trăng lưỡi liềm treo thấp ngang vai, soi rõ lối mòn chưa ai đặt chân tới.',
+          'Ở đó, những câu hỏi ban ngày tự động hạ giọng, lá cây biết lắng nghe, và bóng tối cũng dịu dàng như một tấm chăn mỏng.'
         ]},
-        { title: 'Khúc 2: Mười hai mùa đi qua', body: [
-          'Ta từng đi qua những nhà ga không nhớ nổi tên / mang theo một vali nhỏ và vài câu thơ dang dở / để rồi nhận ra nơi mình tìm kiếm / hóa ra luôn nằm sau một nhịp thở yên.'
+        { title: 'Mười hai mùa đi qua', body: [
+          'Ta từng đi qua những nhà ga không nhớ nổi tên, mang theo một vali nhỏ và vài câu thơ dang dở, để rồi nhận ra nơi mình tìm kiếm, hóa ra luôn nằm sau một nhịp thở yên.'
         ]},
-        { title: 'Khúc 3: Sương sớm', body: [
-          'Bình minh gõ nhẹ lên mặt kính / khu vườn thu mình vào một giọt sương trên lá / đủ trong để soi thấy cả bầu trời.'
+        { title: 'Sương sớm', body: [
+          'Bình minh gõ nhẹ lên mặt kính, khu vườn thu mình vào một giọt sương trên lá, đủ trong để soi thấy cả bầu trời.'
         ]}
       ]
     },
     {
-      id: 'book-05', title: 'Người Đưa Thư Cuối Cùng', author: 'Vũ Hải Đăng', category: 'Truyện ngắn',
+      id: 'book-05', title: 'Người Đưa Thư Cuối Cùng', author: 'Vũ Hải Đăng', category: 'Góc nhìn',
       pages: 184, year: 2025, score: 4.6, reads: 11200, hot: false,
       cover: '#c9bede', spine: '#a394c4', endpaper: '#f2d06b',
       tags: ['Hoài niệm', 'Thư tay', 'Nhân văn'],
       note: 'Mười bốn truyện ngắn về những khoảnh khắc tưởng chừng vụn vặt nhưng làm thay đổi cả một đời người.',
       chapters: [
-        { title: 'Truyện 1: Chiếc túi da màu mật ong', body: [
+        { title: 'Chiếc túi da màu mật ong', body: [
           'Ở thị trấn sương mù này, gần như chẳng còn ai viết thư tay nữa. Thế nhưng mỗi sáng thứ Hai, ông Lâm vẫn dắt chiếc xe đạp cũ ra khỏi bưu điện, trên ghi-đông treo chiếc túi da đã sờn góc.',
           'Trong túi chỉ có bảy phong thư, nhưng ông bảo chỉ cần còn một người chờ tin bằng giấy, ông sẽ còn đạp xe qua hết con dốc thông này.'
         ]},
-        { title: 'Truyện 2: Phong thư không địa chỉ', body: [
+        { title: 'Phong thư không địa chỉ', body: [
           'Một buổi chiều tháng Mười Một, ông nhặt được một phong thư không ghi tên người nhận, chỉ có dòng chữ nhỏ ở góc: "Gửi người từng ngồi ghế đá số 4". Ông đặt nó vào ngăn trong cùng của chiếc túi.'
         ]},
-        { title: 'Truyện 3: Chuyến xe cuối năm', body: [
+        { title: 'Chuyến xe cuối năm', body: [
           'Ngày cuối cùng của năm, người phụ nữ ở căn nhà cuối dốc mở cửa đón bức thư từ phương xa. Bà cầm phong bì trên tay rất lâu, như thể đang cầm lại cả một mùa xuân đã cũ.'
         ]}
       ]
     },
     {
-      id: 'book-06', title: 'Chuyến Tàu Lúc Ba Giờ Sáng', author: 'Đặng Thu Hà', category: 'Truyện ngắn',
+      id: 'book-06', title: 'Chuyến Tàu Lúc Ba Giờ Sáng', author: 'Đặng Thu Hà', category: 'Góc nhìn',
       pages: 228, year: 2024, score: 4.8, reads: 16900, hot: true,
       cover: '#1e3f73', spine: '#142c52', endpaper: '#f4f1ea',
       tags: ['Đêm khuya', 'Hành trình', 'Gặp gỡ'],
       note: 'Tuyển tập truyện ngắn bốn mùa về những bức thư ấm áp giữa đêm khuya.',
       chapters: [
-        { title: 'Toa số 4: Ánh đèn vàng', body: [
+        { title: 'Ánh đèn vàng', body: [
           'Ba giờ sáng, chuyến tàu Thống Nhất lướt qua một thị trấn nhỏ đang ngủ say. Trong toa ghế mềm, hầu hết hành khách đã kéo rèm ngủ, chỉ còn hai người ngồi đối diện nhau bên khung cửa kính phản chiếu ánh đèn vàng.',
           'Tiếng bánh sắt gõ đều đặn lên đường ray tạo thành một nhịp điệu kỳ lạ — đủ ồn để che đi sự ngại ngùng, nhưng đủ yên để hai người xa lạ bắt đầu kể cho nhau nghe một chuyện chưa từng kể với ai.'
         ]},
-        { title: 'Toa số 4: Ga dừng mười phút', body: [
+        { title: 'Ga dừng mười phút', body: [
           'Tàu dừng ở một sân ga nhỏ ngập sương. Người bán hàng đêm đẩy chiếc xe có ánh đèn dầu đi ngang qua cửa sổ, mùi bắp luộc nóng hổi lan vào khoang tàu mát lạnh.'
         ]},
-        { title: 'Toa số 4: Khi trời hửng sáng', body: [
+        { title: 'Khi trời hửng sáng', body: [
           'Đến khi chân trời phía đông ửng lên một vệt hồng nhạt, người ngồi đối diện thu dọn túi xách chuẩn bị xuống ga. Họ không xin số điện thoại của nhau, chỉ gật đầu chào như hai trang sách vừa khép lại đúng lúc.'
         ]}
       ]
@@ -140,33 +140,33 @@ window.OurStory = (() => {
       tags: ['Sống chậm', 'Trà', 'Bình yên'],
       note: 'Mỗi trang một suy niệm nhỏ bỏ túi, dành cho những buổi sáng chậm rãi bên tách cà phê và cuốn sổ tay.',
       chapters: [
-        { title: 'Mục 1: Nước sôi và sự kiên nhẫn', body: [
+        { title: 'Nước sôi và sự kiên nhẫn', body: [
           'Pha một ấm trà nhài không mất quá năm phút, nhưng năm phút ấy lại là khoảng thời gian hiếm hoi trong ngày ta không nhìn vào màn hình điện thoại.',
           'Khi làn khói mỏng bay lên từ miệng chén gốm, mọi deadline và tin nhắn chưa trả lời dường như tự động lùi lại sau cánh cửa.'
         ]},
-        { title: 'Mục 2: Cuốn sổ tay mở sẵn', body: [
+        { title: 'Cuốn sổ tay mở sẵn', body: [
           'Tôi thích giữ một cuốn sổ nhỏ ngay cạnh ấm trà. Không nhất thiết phải viết điều gì sâu sắc — đôi khi chỉ là ba dòng ghi lại màu mây sáng nay hoặc một câu nói tình cờ nghe được ngoài chợ.'
         ]},
-        { title: 'Mục 3: Kết thúc một ngày nhẹ nhõm', body: [
+        { title: 'Kết thúc một ngày nhẹ nhõm', body: [
           'Một ngày tốt đẹp không phải là ngày làm xong hết mọi việc, mà là ngày ta vẫn giữ được một khoảng trống nhỏ trong lòng để thở.'
         ]}
       ]
     },
     {
-      id: 'book-08', title: 'Căn Phòng Có Hai Cửa Sổ', author: 'Bùi Khánh Linh', category: 'Tiểu thuyết',
+      id: 'book-08', title: 'Căn Phòng Có Hai Cửa Sổ', author: 'Bùi Khánh Linh', category: 'Đời sống',
       pages: 276, year: 2023, score: 4.7, reads: 13500, hot: false,
       cover: '#c2beb6', spine: '#96928a', endpaper: '#1a1a1a',
       tags: ['Tâm lý', 'Tối giản', 'Tình cảm'],
       note: 'Một cuốn tiểu thuyết tiết chế đến tối giản, nơi những khoảng lặng giữa hai nhân vật kể nhiều hơn cả lời thoại.',
       chapters: [
-        { title: 'Chương 1: Cửa sổ hướng Đông', body: [
+        { title: 'Cửa sổ hướng Đông', body: [
           'Căn phòng thuê ở tầng bốn có hai khung cửa sổ lớn: một khung nhìn ra khoảng sân trồng cây sứ trắng, khung kia hướng về phía con sông nhỏ uốn lượn sau dãy nhà mái tôn.',
           'Minh chọn kê bàn làm việc sát cửa sổ hướng Đông, nơi nắng sớm luôn đến đúng sáu giờ rưỡi và vẽ lên sàn gạch bông những ô vuông sáng rõ.'
         ]},
-        { title: 'Chương 2: Tấm rèm trắng', body: [
+        { title: 'Tấm rèm trắng', body: [
           'Mỗi buổi chiều gió lên, hai tấm rèm vải lanh lại phồng lên như cánh buồm nhỏ. Không ai nói gì, nhưng cả hai đều biết mùa hè đang đi đến những ngày cuối cùng.'
         ]},
-        { title: 'Chương 3: Khoảng lặng ở giữa', body: [
+        { title: 'Khoảng lặng ở giữa', body: [
           'Sau này nghĩ lại, Minh nhận ra những điều quan trọng nhất họ từng trao cho nhau đều nằm ở những phút im lặng khi cùng ngồi nhìn mưa rơi ngoài hai khung cửa ấy.'
         ]}
       ]
@@ -178,71 +178,71 @@ window.OurStory = (() => {
       tags: ['Mùa hạ', 'Ký ức', 'Màu sắc'],
       note: 'Ghi chép về màu sắc của ký ức: từ ánh đèn vàng cuối thu đến sắc xanh của những chuyến tàu đêm.',
       chapters: [
-        { title: 'Trang 1: Giàn hoa trên ban công trắng', body: [
+        { title: 'Giàn hoa trên ban công trắng', body: [
           'Tháng Tư về không cần lịch, chỉ cần ngẩng lên thấy giàn hoa giấy đầu ngõ bừng lên một màu hồng xác pháo trên nền tường vôi trắng.',
           'Gió chiều thổi nhẹ là những cánh hoa mỏng như giấy lụa lại xoay tròn rồi đáp xuống bậc thềm, nhẹ đến mức chẳng gây ra một tiếng động nào.'
         ]},
-        { title: 'Trang 2: Bảng màu của một mùa hè', body: [
+        { title: 'Bảng màu của một mùa hè', body: [
           'Mỗi ký ức trong đầu ta dường như đều có một mã màu riêng. Mùa hè năm mười tám tuổi có màu vàng nhạt của nắng trưa và màu xanh thẫm của hàng me trước cổng trường.'
         ]},
-        { title: 'Trang 3: Gửi lại tháng Tư', body: [
+        { title: 'Gửi lại tháng Tư', body: [
           'Ta ép một cánh hoa giấy vào giữa trang sách đang đọc dở, để nhiều năm sau mở ra, vẫn thấy một góc nắng tháng Tư còn nằm yên ở đó.'
         ]}
       ]
     },
     {
-      id: 'book-10', title: 'Bản Thảo Chưa Gửi', author: 'Ngô Quang Minh', category: 'Truyện ngắn',
+      id: 'book-10', title: 'Bản Thảo Chưa Gửi', author: 'Ngô Quang Minh', category: 'Góc nhìn',
       pages: 220, year: 2025, score: 4.8, reads: 14700, hot: true,
       cover: '#1a1a1c', spine: '#0a0a0c', endpaper: '#e8d595',
       tags: ['Viết lách', 'Bí mật', 'Đêm'],
       note: 'Những lá thư viết trên tàu hỏa, sân bay và bến phà — tập truyện ngắn về những người luôn ở giữa hai điểm đến.',
       chapters: [
-        { title: 'Bản thảo I: Dưới ánh đèn bàn', body: [
+        { title: 'Dưới ánh đèn bàn', body: [
           'Hai giờ sáng, ngọn đèn bàn hắt xuống mặt bàn gỗ một vùng sáng tròn nhỏ. Chiếc bút máy đặt ngang tờ giấy kem đã viết kín hai mặt, nhưng vẫn chưa có dòng kết.',
           'Có những câu chuyện ta viết ra không phải để in thành sách, mà chỉ để đặt xuống một gánh nặng đã mang theo quá lâu.'
         ]},
-        { title: 'Bản thảo II: Phòng chờ sân bay', body: [
+        { title: 'Phòng chờ sân bay', body: [
           'Chuyến bay bị hoãn ba tiếng. Anh mở cuốn sổ tay ở hàng ghế sát cửa kính nhìn ra đường băng ướt mưa, và bắt đầu viết tiếp đoạn kết đã bỏ dở suốt hai năm.'
         ]},
-        { title: 'Bản thảo III: Phong bì dán kín', body: [
+        { title: 'Phong bì dán kín', body: [
           'Cuối cùng anh cũng gấp tờ giấy lại. Không gửi đi ngay, nhưng lần đầu tiên sau rất lâu, anh cảm thấy lòng mình nhẹ tênh.'
         ]}
       ]
     },
     {
-      id: 'book-11', title: 'Trang Giấy Thật Lòng', author: 'Phan Ngọc Ánh', category: 'Tiểu thuyết',
+      id: 'book-11', title: 'Trang Giấy Thật Lòng', author: 'Phan Ngọc Ánh', category: 'Đời sống',
       pages: 264, year: 2022, score: 4.9, reads: 19200, hot: true,
       cover: '#f4efe6', spine: '#d6cfc0', endpaper: '#b83b2a',
       tags: ['Biên tập', 'Sách', 'Nghề viết'],
       note: 'Câu chuyện chân thành về người biên tập già và bản thảo cuối cùng trong đời.',
       chapters: [
-        { title: 'Chương 1: Dải ruy-băng đỏ', body: [
+        { title: 'Dải ruy-băng đỏ', body: [
           'Suốt bốn mươi năm làm biên tập ở nhà xuất bản cũ, ông Phong có một thói quen không đổi: luôn đặt một dải ruy-băng lụa màu đỏ thẫm vào đúng trang giấy khiến tim ông khẽ chững lại.',
           'Bản thảo đặt trên bàn ông sáng nay không có tên tác giả, chỉ có một bìa giấy kraft buộc dây gai giản dị.'
         ]},
-        { title: 'Chương 2: Sự chân thành của chữ', body: [
+        { title: 'Sự chân thành của chữ', body: [
           'Ông đọc chậm rãi từng trang, không cầm bút đỏ sửa lỗi như thường lệ. Có những câu văn còn hơi vụng về, nhưng lại mang thứ ánh sáng chân thật mà không kỹ thuật nào bắt chước được.'
         ]},
-        { title: 'Chương 3: Cuốn sách cuối cùng', body: [
+        { title: 'Cuốn sách cuối cùng', body: [
           'Khi gấp tập bản thảo lại, trời ngoài cửa sổ đã ngả chiều. Ông biết mình vừa tìm thấy cuốn sách cuối cùng xứng đáng để khép lại bốn mươi năm làm nghề.'
         ]}
       ]
     },
     {
-      id: 'book-12', title: 'Giữa Muôn Vàn Thanh Âm', author: 'Tô Đức Anh', category: 'Thơ ca',
+      id: 'book-12', title: 'Giữa Muôn Vàn Thanh Âm', author: 'Tô Đức Anh', category: 'Cảm hứng',
       pages: 196, year: 2024, score: 4.7, reads: 9100, hot: false,
       cover: '#e8c547', spine: '#c4a22d', endpaper: '#1a1a1a',
       tags: ['Âm thanh', 'Thành phố', 'Hiện đại'],
       note: 'Giữa một thế giới quá nhiều tạp âm, tập thơ tìm cách giữ lại những thanh âm trong trẻo nhất của đời sống.',
       chapters: [
-        { title: 'Đoản khúc 1: Tiếng chim trên dây điện', body: [
-          'Giữa tiếng còi xe và nhịp bước vội vã buổi sáng / vẫn có một con chim nhỏ đậu trên đường dây ngang trời / hót lên ba nốt trong veo / rồi bay đi trước khi ai kịp ngẩng đầu.'
+        { title: 'Tiếng chim trên dây điện', body: [
+          'Giữa tiếng còi xe và nhịp bước vội vã buổi sáng, vẫn có một con chim nhỏ đậu trên đường dây ngang trời, hót lên ba nốt trong veo, rồi bay đi trước khi ai kịp ngẩng đầu.'
         ]},
-        { title: 'Đoản khúc 2: Vòng sóng đồng tâm', body: [
-          'Mỗi lời tử tế thả xuống đời sống / như một giọt nước rơi vào mặt hồ tĩnh / lan ra những vòng tròn rất khẽ / nhưng đi xa hơn ta tưởng rất nhiều.'
+        { title: 'Vòng sóng đồng tâm', body: [
+          'Mỗi lời tử tế thả xuống đời sống, như một giọt nước rơi vào mặt hồ tĩnh, lan ra những vòng tròn rất khẽ, nhưng đi xa hơn ta tưởng rất nhiều.'
         ]},
-        { title: 'Đoản khúc 3: Lắng nghe', body: [
-          'Đôi khi im lặng không phải là vắng mặt âm thanh / mà là lúc ta đủ tĩnh để nghe thấy tiếng lòng mình đang nói.'
+        { title: 'Lắng nghe', body: [
+          'Đôi khi im lặng không phải là vắng mặt âm thanh, mà là lúc ta đủ tĩnh để nghe thấy tiếng lòng mình đang nói.'
         ]}
       ]
     }
@@ -498,3 +498,5 @@ window.OurStory = (() => {
     recordAffClick, getAffClicks, getAffClicksAll
   };
 })();
+
+

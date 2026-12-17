@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Danh mục tác phẩm — Our Story</title>
+<title>Khám phá bài viết — Our Story</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
@@ -172,6 +172,55 @@
     margin-top: 8px;
     font-size: 15px;
     color: var(--mute);
+  }
+
+  /* Featured Editorial Blog Hero */
+  .feat-card {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 12px 32px rgba(30, 22, 12, .05);
+  }
+  .feat-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 26px rgba(30, 22, 12, .16);
+  }
+  .feat-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--out); }
+  .feat-card:hover .feat-cover img { transform: scale(1.04); }
+  .feat-kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
+    color: #c84b31; background: rgba(200, 75, 49, .1);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .feat-title {
+    margin-top: 12px;
+    font-family: 'Inter Tight', sans-serif; font-weight: 600;
+    font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -.03em; line-height: 1.15;
+    display: block;
+  }
+  .feat-note { margin-top: 10px; font-size: 15px; line-height: 1.6; color: #46433e; }
+  .feat-foot {
+    margin-top: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .feat-author { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mute); }
+  .feat-av {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff;
+    font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  @media (max-width: 780px) {
+    .feat-card { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
   }
 
   /* Controls */
@@ -550,7 +599,6 @@
   .card-meta-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
   .card-meta-score { flex-shrink: 0; color: var(--ink); font-weight: 600; }
   .label-head {
-    min-height: 60px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -693,17 +741,17 @@
 <body>
   <header class="topbar">
     <div class="left-nav">
-      <a href="index.html" class="wordmark">Our<br />Story</a>
+      <a href="index.html" class="wordmark"><img src="logo.png" alt="OurStory" style="height:48px;width:auto;display:block;margin:-6px 0;mix-blend-mode:multiply;" /></a>
       <a href="index.html" class="back-link">← Trang chủ</a>
     </div>
     <div class="search-pill">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
         <circle cx="9" cy="9" r="6" /><path d="M13.5 13.5L17.5 17.5" />
       </svg>
-      <input id="qInput" type="text" placeholder="Tìm tên tác phẩm, tác giả, thể loại..." autocomplete="off" />
+      <input id="qInput" type="text" placeholder="Tìm bài viết, tác giả, chủ đề..." autocomplete="off" />
     </div>
     <div class="right-nav">
-      <a href="write.html" class="write-btn" style="display:inline-flex;align-items:center;">✎ Viết truyện</a>
+      <a href="write.html" class="write-btn" style="display:inline-flex;align-items:center;">✎ Viết blog</a>
       <a href="profile.html" class="shelf-pill" title="Trang cá nhân" aria-label="Trang cá nhân">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
@@ -717,17 +765,19 @@
     <div class="page-head">
       <div>
         <div class="kicker">Thư viện Our Story</div>
-        <h1 class="page-title">Danh mục tác phẩm</h1>
-        <p class="page-sub">Khám phá toàn bộ tiểu thuyết, truyện ngắn, thơ ca và tản văn từ cộng đồng tác giả.</p>
+        <h1 class="page-title">Khám phá bài viết</h1>
+        <p class="page-sub">Khám phá các bài blog về đời sống, tản văn, góc nhìn và cảm hứng từ cộng đồng tác giả.</p>
       </div>
     </div>
+
+    <section class="feat-card" id="featCard"></section>
 
     <div class="controls">
       <div class="chips" id="catChips">
         <button class="chip active" data-cat="all">Tất cả (12)</button>
-        <button class="chip" data-cat="Tiểu thuyết">Tiểu thuyết</button>
-        <button class="chip" data-cat="Truyện ngắn">Truyện ngắn</button>
-        <button class="chip" data-cat="Thơ ca">Thơ ca</button>
+        <button class="chip" data-cat="Đời sống">Đời sống</button>
+        <button class="chip" data-cat="Góc nhìn">Góc nhìn</button>
+        <button class="chip" data-cat="Cảm hứng">Cảm hứng</button>
         <button class="chip" data-cat="Tản văn">Tản văn</button>
       </div>
       <div class="sort-wrap" id="sortWrap">
@@ -739,7 +789,7 @@
         </button>
         <div class="sort-menu" id="sortMenu" role="listbox">
           <button class="sort-opt active" data-val="hot">Đang hot nhất</button>
-          <button class="sort-opt" data-val="score">Đánh giá cao nhất</button>
+          <button class="sort-opt" data-val="score">Nhiều tim nhất</button>
           <button class="sort-opt" data-val="year">Mới xuất bản</button>
         </div>
       </div>
@@ -820,10 +870,10 @@
         <div class="shelf-stage">
           <div class="shelf-books">
             ${row.map((b, cIdx) => {
-              const catCls = b.category === 'Tiểu thuyết' ? 'cat-novel' : (b.category === 'Thơ ca' ? 'cat-poem' : '');
+              const catCls = b.category === 'Đời sống' ? 'cat-novel' : (b.category === 'Cảm hứng' ? 'cat-poem' : '');
               return `
               <div class="book-slot" style="animation-delay:${Math.min((rIdx * perShelf + cIdx) * 45, 420)}ms;">
-                <a class="book3d" href="book.html?id=${b.id}" aria-label="${b.title}">
+                <a class="book3d" href="reader.html?id=${b.id}" aria-label="${b.title}">
                   <span class="book3d-spine" style="background:${b.spine || b.cover};"></span>
                   <span class="book3d-pages"></span>
                   <span class="book3d-front" style="background:${b.cover};">
@@ -847,11 +897,11 @@
               <div class="label-slot">
                 <div class="card-meta">
                   <span class="card-meta-left"><span>${b.category}</span>${b.hot ? '<span class="hot-inline">🔥 Hot</span>' : ''}</span>
-                  <span class="card-meta-score">★ ${b.score.toFixed(1)}</span>
+                  <span class="card-meta-score" style="color:#c83e37;">♥ ${Math.round((b.reads || 120) * 0.042 + (b.score || 4.5) * 18)}</span>
                 </div>
                 <div class="label-head">
-                  <a class="card-title" href="book.html?id=${b.id}">${b.title}</a>
-                  <div class="card-author">${b.author}</div>
+                  <a class="card-title" href="reader.html?id=${b.id}">${b.title}</a>
+                  <a class="card-author" href="author.html?name=${encodeURIComponent(b.author)}" style="display:inline-block;">${b.author}</a>
                 </div>
                 <p class="card-note" style="font-size:12.5px;">${b.note}</p>
                 <div class="card-actions" style="padding-top:4px;">
@@ -871,6 +921,26 @@
     if (!btn) return;
     cat = btn.dataset.cat;
     document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('active', c === btn));
+  // Render Featured Blog Post banner
+  const feat = BOOKS[10] || BOOKS[0];
+  document.getElementById('featCard').innerHTML = `
+    <a class="feat-cover" href="reader.html?id=${feat.id}" style="background:${feat.cover};">
+      <img src="${OurStory.getCoverSrc(feat)}" alt="${feat.title}" />
+    </a>
+    <div>
+      <span class="feat-kicker">✦ Bài viết nổi bật tuần này · ${feat.category}</span>
+      <a class="feat-title" href="reader.html?id=${feat.id}">${feat.title}</a>
+      <p class="feat-note">${feat.note}</p>
+      <div class="feat-foot">
+        <a class="feat-author" href="author.html?name=${encodeURIComponent(feat.author)}">
+          <span class="feat-av">${(feat.author.trim()[0] || 'T').toUpperCase()}</span>
+          <span><strong style="color:var(--ink);">${feat.author}</strong> · ~4 phút đọc · <span style="color:#c83e37;">♥ ${Math.round(feat.reads * 0.042 + feat.score * 18)}</span></span>
+        </a>
+        <a class="write-btn" href="reader.html?id=${feat.id}">Đọc bài viết →</a>
+      </div>
+    </div>
+  `;
+
   render();
   });
   qInput.addEventListener('input', () => { q = qInput.value.trim(); render(); });
@@ -887,6 +957,26 @@
     sortMenu.querySelectorAll('.sort-opt').forEach(o => o.classList.toggle('active', o === opt));
     sortWrap.classList.remove('open');
     sortBtn.setAttribute('aria-expanded', 'false');
+  // Render Featured Blog Post banner
+  const feat = BOOKS[10] || BOOKS[0];
+  document.getElementById('featCard').innerHTML = `
+    <a class="feat-cover" href="reader.html?id=${feat.id}" style="background:${feat.cover};">
+      <img src="${OurStory.getCoverSrc(feat)}" alt="${feat.title}" />
+    </a>
+    <div>
+      <span class="feat-kicker">✦ Bài viết nổi bật tuần này · ${feat.category}</span>
+      <a class="feat-title" href="reader.html?id=${feat.id}">${feat.title}</a>
+      <p class="feat-note">${feat.note}</p>
+      <div class="feat-foot">
+        <a class="feat-author" href="author.html?name=${encodeURIComponent(feat.author)}">
+          <span class="feat-av">${(feat.author.trim()[0] || 'T').toUpperCase()}</span>
+          <span><strong style="color:var(--ink);">${feat.author}</strong> · ~4 phút đọc · <span style="color:#c83e37;">♥ ${Math.round(feat.reads * 0.042 + feat.score * 18)}</span></span>
+        </a>
+        <a class="write-btn" href="reader.html?id=${feat.id}">Đọc bài viết →</a>
+      </div>
+    </div>
+  `;
+
   render();
   });
   document.addEventListener('click', e => {
@@ -903,7 +993,27 @@
     const runSave = () => {
       const { added } = OurStory.toggleShelf(bookId);
       showToast(added ? 'Đã lưu vào tủ sách' : 'Đã gỡ khỏi tủ sách');
-    render();
+    // Render Featured Blog Post banner
+  const feat = BOOKS[10] || BOOKS[0];
+  document.getElementById('featCard').innerHTML = `
+    <a class="feat-cover" href="reader.html?id=${feat.id}" style="background:${feat.cover};">
+      <img src="${OurStory.getCoverSrc(feat)}" alt="${feat.title}" />
+    </a>
+    <div>
+      <span class="feat-kicker">✦ Bài viết nổi bật tuần này · ${feat.category}</span>
+      <a class="feat-title" href="reader.html?id=${feat.id}">${feat.title}</a>
+      <p class="feat-note">${feat.note}</p>
+      <div class="feat-foot">
+        <a class="feat-author" href="author.html?name=${encodeURIComponent(feat.author)}">
+          <span class="feat-av">${(feat.author.trim()[0] || 'T').toUpperCase()}</span>
+          <span><strong style="color:var(--ink);">${feat.author}</strong> · ~4 phút đọc · <span style="color:#c83e37;">♥ ${Math.round(feat.reads * 0.042 + feat.score * 18)}</span></span>
+        </a>
+        <a class="write-btn" href="reader.html?id=${feat.id}">Đọc bài viết →</a>
+      </div>
+    </div>
+  `;
+
+  render();
     };
     if (window.OurStoryAuth && !OurStoryAuth.getUser()) {
       OurStoryAuth.openAuthModal(null, 'Đăng nhập để lưu tác phẩm vào Tủ sách của bạn.', runSave);
@@ -918,4 +1028,8 @@ render();
 <script src="auth.js"></script>
 </body>
 </html>
+
+
+
+
 

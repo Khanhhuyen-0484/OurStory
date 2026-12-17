@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Our Story — Thư viện văn học số cho độc giả</title>
+<title>Our Story — Nền tảng Blog & Câu chuyện cho độc giả</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
@@ -134,7 +134,9 @@
     background-color: var(--cover);
     border-radius: 2px 5px 5px 2px;
     overflow: hidden;
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
+    transform: translateZ(.6px);
     box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .06);
   }
   .cv img {
@@ -156,6 +158,8 @@
     background: linear-gradient(180deg, rgba(16,14,12,.38) 0%, rgba(16,14,12,0) 36%, rgba(16,14,12,0) 70%, rgba(16,14,12,.45) 100%);
     color: #fbf8f1;
     pointer-events: none;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
   .cv-title {
     font-family: 'Inter Tight', sans-serif;
@@ -212,7 +216,8 @@
       repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 12px);
     border-radius: 10px 4px 4px 10px;
     transform-origin: 0 0;
-    transform: translateX(50%) scale(.5) rotateY(180deg);
+    transform: translateX(50%) scale(.5) rotateY(180deg) translateZ(.6px);
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     box-shadow: inset -32px 0 52px -20px rgba(0, 0, 0, .38), inset 0 0 0 2px rgba(255, 255, 255, .06);
     display: flex;
@@ -1173,17 +1178,17 @@
 
   <!-- Top Bar -->
   <header class="topbar">
-    <div class="counter">2,400 tác phẩm · 186 tuyển tập</div>
+    <div class="counter">2,400 bài viết · 186 tác giả</div>
 
     <div class="brand-col">
-      <div class="wordmark" id="wordmark" title="Đặt lại góc nhìn">Our<br />Story</div>
+      <div class="wordmark" id="wordmark" title="Đặt lại góc nhìn"><img src="logo.png" alt="OurStory" style="height:62px;width:auto;display:block;margin:-8px 0;mix-blend-mode:multiply;" /></div>
       <div class="search-wrap" id="searchWrap">
         <div class="search-pill">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="9" cy="9" r="6" />
             <path d="M13.5 13.5L17.5 17.5" />
           </svg>
-          <input id="searchInput" type="text" placeholder="Tìm kiếm 2,400 tác phẩm văn học" autocomplete="off" spellcheck="false" />
+          <input id="searchInput" type="text" placeholder="Tìm kiếm 2,400 bài blog..." autocomplete="off" spellcheck="false" />
           <button class="search-clear" id="searchClear" aria-label="Xóa tìm kiếm">×</button>
           <span class="search-kbd">/</span>
         </div>
@@ -1193,7 +1198,7 @@
 
     <div class="shelf-col">
       <a class="write-btn" id="writeBtn" href="write.html" title="Chuyển sang không gian sáng tác" style="text-decoration:none;">
-        <span>✎ Viết truyện</span>
+        <span>✎ Viết blog</span>
       </a>
       <a class="shelf-btn" id="shelfBtn" href="profile.html" title="Trang cá nhân" aria-label="Trang cá nhân" style="text-decoration:none;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1215,12 +1220,12 @@
   <main class="hero" id="hero">
     <div class="hero-inner">
       <h1 class="headline">
-        <span class="h-mask"><span class="h-line">Một kệ sách cho</span></span>
-        <span class="h-mask"><span class="h-line">Mọi tâm hồn đọc.</span></span>
+        <span class="h-mask"><span class="h-line">Mỗi câu chuyện</span></span>
+        <span class="h-mask"><span class="h-line">Một góc nhìn riêng.</span></span>
       </h1>
-      <p class="subline">Tuyển chọn những tác phẩm đang được đọc nhiều nhất tuần này.</p>
+      <p class="subline">Nơi chia sẻ những bài blog, tản văn và góc nhìn sâu sắc mỗi ngày.</p>
       <a class="cta-btn" id="ctaBtn" href="catalog.html" style="text-decoration:none;">
-        <span id="ctaLabel">Xem tuyển tập</span>
+        <span id="ctaLabel">Khám phá bài viết</span>
         <span class="cta-arrow">→</span>
       </a>
     </div>
@@ -1244,15 +1249,14 @@
     <h2 class="fp-child fp-title" id="fpTitle"></h2>
     <div class="fp-child fp-author" id="fpAuthor"></div>
     <div class="fp-child fp-meta">
-      <div><div class="fp-meta-k">Số trang</div><div class="fp-meta-v" id="fpPages"></div></div>
-      <div><div class="fp-meta-k">Ấn bản</div><div class="fp-meta-v" id="fpEdition">Ấn bản 1</div></div>
-      <div><div class="fp-meta-k">Đánh giá</div><div class="fp-meta-v" id="fpScore"></div></div>
+      <div><div class="fp-meta-k">Thời gian đọc</div><div class="fp-meta-v" id="fpPages">~4 phút</div></div>
+      <div><div class="fp-meta-k">Chủ đề</div><div class="fp-meta-v" id="fpEdition">Tản văn</div></div>
+      <div><div class="fp-meta-k">Yêu thích</div><div class="fp-meta-v" id="fpScore" style="color:#c83e37;"></div></div>
     </div>
     <p class="fp-child fp-note" id="fpNote"></p>
     <div class="fp-child fp-actions">
       <a class="btn-primary" id="fpReadBtn" href="reader.html" style="display:inline-flex;align-items:center;text-decoration:none;">Đọc ngay →</a>
-      <a class="btn-outline" id="fpDetailBtn" href="book.html" style="display:inline-flex;align-items:center;text-decoration:none;">Chi tiết</a>
-      <button class="btn-outline" id="fpShelfBtn">Lưu vào tủ sách</button>
+      <button class="btn-outline" id="fpShelfBtn">Lưu bài viết</button>
     </div>
   </aside>
 
@@ -1273,7 +1277,7 @@
   const BOOKS_DATA = [
     {
       id: 'book-01',
-      title: 'Mùa Mưa Ở Phố Cũ', author: 'Nguyễn Minh Khuê', category: 'Tiểu thuyết', pages: 248, year: 2024, score: 4.9,
+      title: 'Mùa Mưa Ở Phố Cũ', author: 'Nguyễn Minh Khuê', category: 'Đời sống', pages: 248, year: 2024, score: 4.9,
       cover: '#ece8df', spine: '#cfc9bc', endpaper: '#1f2a2e',
       note: 'Những ô cửa sổ sáng đèn trong một khu tập thể cũ, nơi sáu mươi mảnh đời lặng lẽ giao nhau qua từng bức tường mỏng.'
     },
@@ -1285,25 +1289,25 @@
     },
     {
       id: 'book-03',
-      title: 'Những Dấu Chân Trên Cát Ướt', author: 'Lê Thảo Vy', category: 'Thơ ca', pages: 168, year: 2024, score: 4.8,
+      title: 'Những Dấu Chân Trên Cát Ướt', author: 'Lê Thảo Vy', category: 'Cảm hứng', pages: 168, year: 2024, score: 4.8,
       cover: '#efe6d4', spine: '#2c4a6e', endpaper: '#d96b38',
       note: 'Tập thơ về những dấu vết nhỏ bé còn sót lại sau mỗi cuộc chia ly — ngắn gọn, sắc nét và ám ảnh.'
     },
     {
       id: 'book-04',
-      title: 'Khu Vườn Sau Giấc Ngủ', author: 'Phạm An Nhiên', category: 'Thơ ca', pages: 204, year: 2023, score: 4.9,
+      title: 'Khu Vườn Sau Giấc Ngủ', author: 'Phạm An Nhiên', category: 'Cảm hứng', pages: 204, year: 2023, score: 4.9,
       cover: '#1f4a3a', spine: '#163629', endpaper: '#efe6d4',
       note: 'Hành trình đi tìm căn tính qua mười hai mùa đi qua những thành phố xa lạ, viết bằng giọng thơ trầm lắng.'
     },
     {
       id: 'book-05',
-      title: 'Người Đưa Thư Cuối Cùng', author: 'Vũ Hải Đăng', category: 'Truyện ngắn', pages: 184, year: 2025, score: 4.6,
+      title: 'Người Đưa Thư Cuối Cùng', author: 'Vũ Hải Đăng', category: 'Góc nhìn', pages: 184, year: 2025, score: 4.6,
       cover: '#c9bede', spine: '#a394c4', endpaper: '#f2d06b',
       note: 'Mười bốn truyện ngắn về những khoảnh khắc tưởng chừng vụn vặt nhưng làm thay đổi cả một đời người.'
     },
     {
       id: 'book-06',
-      title: 'Chuyến Tàu Lúc Ba Giờ Sáng', author: 'Đặng Thu Hà', category: 'Truyện ngắn', pages: 228, year: 2024, score: 4.8,
+      title: 'Chuyến Tàu Lúc Ba Giờ Sáng', author: 'Đặng Thu Hà', category: 'Góc nhìn', pages: 228, year: 2024, score: 4.8,
       cover: '#1e3f73', spine: '#142c52', endpaper: '#f4f1ea',
       note: 'Vì sao có những bức thư đọc lên thấy lạnh và có những dòng chữ luôn ấm áp? Tuyển tập truyện ngắn theo bốn mùa.'
     },
@@ -1315,7 +1319,7 @@
     },
     {
       id: 'book-08',
-      title: 'Căn Phòng Có Hai Cửa Sổ', author: 'Bùi Khánh Linh', category: 'Tiểu thuyết', pages: 276, year: 2023, score: 4.7,
+      title: 'Căn Phòng Có Hai Cửa Sổ', author: 'Bùi Khánh Linh', category: 'Đời sống', pages: 276, year: 2023, score: 4.7,
       cover: '#c2beb6', spine: '#96928a', endpaper: '#1a1a1a',
       note: 'Một cuốn tiểu thuyết tiết chế đến tối giản, nơi những khoảng lặng giữa hai nhân vật kể nhiều hơn cả lời thoại.'
     },
@@ -1327,19 +1331,19 @@
     },
     {
       id: 'book-10',
-      title: 'Bản Thảo Chưa Gửi', author: 'Ngô Quang Minh', category: 'Truyện ngắn', pages: 220, year: 2025, score: 4.8,
+      title: 'Bản Thảo Chưa Gửi', author: 'Ngô Quang Minh', category: 'Góc nhìn', pages: 220, year: 2025, score: 4.8,
       cover: '#1a1a1c', spine: '#0a0a0c', endpaper: '#e8d595',
       note: 'Những lá thư viết trên tàu hỏa, sân bay và bến phà — tập truyện ngắn về những người luôn ở giữa hai điểm đến.'
     },
     {
       id: 'book-11',
-      title: 'Trang Giấy Thật Lòng', author: 'Phan Ngọc Ánh', category: 'Tiểu thuyết', pages: 264, year: 2022, score: 4.9,
+      title: 'Trang Giấy Thật Lòng', author: 'Phan Ngọc Ánh', category: 'Đời sống', pages: 264, year: 2022, score: 4.9,
       cover: '#f4efe6', spine: '#d6cfc0', endpaper: '#b83b2a',
       note: 'Câu chuyện về một người biên tập già và bản thảo cuối cùng trong đời ông — chân thành, không màu mè.'
     },
     {
       id: 'book-12',
-      title: 'Giữa Muôn Vàn Thanh Âm', author: 'Tô Đức Anh', category: 'Thơ ca', pages: 196, year: 2024, score: 4.7,
+      title: 'Giữa Muôn Vàn Thanh Âm', author: 'Tô Đức Anh', category: 'Cảm hứng', pages: 196, year: 2024, score: 4.7,
       cover: '#e8c547', spine: '#c4a22d', endpaper: '#1a1a1a',
       note: 'Giữa một thế giới quá nhiều tạp âm, tập thơ tìm cách giữ lại những thanh âm trong trẻo nhất của đời sống.'
     }
@@ -1739,15 +1743,15 @@
     const d = BOOKS_DATA[focusedIdx];
     fpKicker.textContent = `${d.category} · ${d.year}`;
     fpTitle.textContent = d.title;
-    fpAuthor.textContent = `Tác giả: ${d.author}`;
-    fpPages.textContent = `${d.pages} trang`;
-    fpScore.textContent = `★ ${d.score.toFixed(1)}`;
+    fpAuthor.innerHTML = `Tác giả: <a href="author.html?name=${encodeURIComponent(d.author)}" style="color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(20,20,20,.22);padding-bottom:1px;">${d.author}</a>`;
+    fpPages.textContent = `~${Math.max(3, Math.round(d.pages / 45))} phút`;
+    document.getElementById('fpEdition').textContent = d.category;
+    fpScore.textContent = `♥ ${Math.round(d.pages * 1.4 + d.score * 25)}`;
     fpNote.textContent = d.note;
     fpReadBtn.href = `reader.html?id=${d.id}`;
-    document.getElementById('fpDetailBtn').href = `book.html?id=${d.id}`;
     const isSaved = savedShelf.has(focusedIdx);
     fpShelfBtn.classList.toggle('saved', isSaved);
-    fpShelfBtn.textContent = isSaved ? 'Đã lưu ✓' : 'Lưu vào tủ sách';
+    fpShelfBtn.textContent = isSaved ? 'Đã lưu ✓' : 'Lưu bài viết';
   }
 
   function openFocus(idx) {
@@ -2150,3 +2154,7 @@
 <script src="auth.js"></script>
 </body>
 </html>
+
+
+
+

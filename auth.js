@@ -1,4 +1,4 @@
-// Shared Login / Register Modal & Soft-Auth flow for Our Story
+﻿// Shared Login / Register Modal & Soft-Auth flow for Our Story
 (() => {
   const USER_KEY = 'ourstory_user';
   const PROFILE_KEY = 'ourstory_profile';
@@ -126,8 +126,8 @@
   modalBg.innerHTML = `
     <div class="auth-card" role="dialog" aria-modal="true" aria-label="Đăng nhập Our Story">
       <button class="auth-close" id="authClose" aria-label="Đóng">×</button>
-      <div class="auth-brand">Our Story</div>
-      <p class="auth-sub" id="authSub">Đăng nhập để lưu tủ sách, đồng bộ tiến độ đọc và viết truyện gắn Affiliate HomiMart.</p>
+      <div class="auth-brand"><img src="logo.png" alt="OurStory" style="height:48px;width:auto;display:block;margin:-6px 0;mix-blend-mode:multiply;" /></div>
+      <p class="auth-sub" id="authSub">Đăng nhập để lưu bài viết, đồng bộ lịch sử đọc và viết blog gắn Affiliate HomiMart.</p>
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" data-mode="login">Đăng nhập</button>
         <button type="button" class="auth-tab" data-mode="register">Đăng ký</button>
@@ -135,11 +135,11 @@
       <div class="auth-roles" id="authRoles" style="display:none;">
         <button type="button" class="auth-role active" data-role="reader">
           <b>Độc giả</b>
-          <span>Đọc truyện, lưu tủ sách</span>
+          <span>Đọc blog, lưu bài yêu thích</span>
         </button>
         <button type="button" class="auth-role" data-role="author">
           <b>Tác giả</b>
-          <span>Viết truyện &amp; gắn Affiliate</span>
+          <span>Viết blog &amp; gắn Affiliate</span>
         </button>
       </div>
       <button type="button" class="auth-google" id="authGoogle">
@@ -285,3 +285,6 @@
     openAuthModal(href, msg);
   });
 })();
+
+
+

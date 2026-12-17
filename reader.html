@@ -235,6 +235,37 @@
   @keyframes chFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   .float-heart { position: fixed; pointer-events: none; z-index: 200; color: #c83e37; font-size: 16px; animation: heartUp .95s cubic-bezier(.16, 1, .3, 1) forwards; }
   @keyframes heartUp { 0% { opacity: 1; transform: translate(0, 0) scale(.6); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); } }
+  .art-author-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 0 22px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+  .art-author-left { display: flex; align-items: center; gap: 11px; }
+  .art-av { width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .art-author-name { font-weight: 600; font-size: 14.5px; }
+  .art-author-sub { font-size: 12px; color: var(--mute); margin-top: 1px; }
+  .art-author-actions { display: flex; align-items: center; gap: 8px; }
+  .mini-pill { height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+  .mini-pill.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .mini-pill.saved { background: #1f6f43; color: #fff; border-color: #1f6f43; }
+  .cmt-sec { margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .cmt-title { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px; margin-bottom: 14px; }
+  .cmt-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .cmt-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--mute); }
+  .star-btn { font-size: 17px; color: rgba(128,128,128,.3); padding: 0 1px; }
+  .star-btn.on { color: #d4961a; }
+  .cmt-area { width: 100%; min-height: 68px; resize: vertical; font-size: 14px; line-height: 1.55; color: var(--ink); background: none; border: none; outline: none; font-family: inherit; }
+  .cmt-list { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .cmt-item { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 11px; }
+  .cmt-item:last-child { border-bottom: none; }
+  .cmt-av { width: 30px; height: 30px; border-radius: 50%; background: rgba(128,128,128,.15); font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .blog-lead { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: calc(var(--font-size) * 1.04); line-height: 1.7; color: var(--mute); margin-bottom: 28px; }
+  .blog-sec-h { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 1.35em; letter-spacing: -.02em; margin: 2em 0 .75em; color: var(--ink); scroll-margin-top: 84px; }
+  .blog-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
+  .blog-tag { font-size: 12px; padding: 4px 11px; border-radius: 999px; background: rgba(128,128,128,.1); color: var(--mute); font-weight: 500; }
+  .rel-blog { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .rel-blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; }
+  .rel-blog-card { padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: block; transition: border-color .2s; }
+  .rel-blog-card:hover { border-color: rgba(128,128,128,.45); }
+  .ch-nav { display: none !important; }
+  .blog-hero-img { width: 100%; aspect-ratio: 16 / 8; border-radius: 16px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 14px 34px rgba(30, 22, 12, .12); }
+  .blog-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style>
 </head>
 <body data-theme="paper">
@@ -242,7 +273,7 @@
 
   <header class="topbar">
     <div class="top-left">
-      <a class="pill" id="backBook" href="catalog.html">← Chi tiết</a>
+      <a class="pill" id="backBook" href="catalog.html">← Danh mục</a>
       <div class="book-meta">
         <b id="rTitle"></b>
         <span id="rAuthor"></span>
@@ -298,16 +329,39 @@
   <article class="reader">
     <div class="ch-kicker" id="chKicker"></div>
     <h1 class="ch-title" id="chTitle"></h1>
-    <div class="ch-body" id="chBody"></div>
+    <div class="art-author-bar">
+      <div class="art-author-left">
+        <div class="art-av" id="artAv">T</div>
+        <div><div class="art-author-name" id="artAuthor"></div><div class="art-author-sub" id="artSub"></div></div>
+      </div>
+      <div class="art-author-actions">
+        <button type="button" class="mini-pill" id="followBtn">+ Theo dõi</button>
+        <button type="button" class="mini-pill" id="saveBtn">Lưu</button>
+      </div>
+    </div>
+    <div class="blog-hero-img" id="blogHeroImg"></div><p class="blog-lead" id="blogLead"></p><div class="ch-body" id="chBody"></div><div class="blog-tags" id="blogTags"></div>
 
     <div class="like-row"><button class="like-btn" id="likeBtn" type="button"><span id="likeHeart">♡</span><span id="likeLabel">Thả tim chương này</span><strong id="likeCount">0</strong></button></div>
 
     <aside class="aff-card" id="affCard" aria-label="Gợi ý sản phẩm"></aside>
 
-    <nav class="ch-nav">
-      <button class="nav-btn" id="prevCh">← Chương trước</button>
-      <button class="nav-btn primary" id="nextCh">Chương tiếp →</button>
+        <nav class="ch-nav">
+      <button class="nav-btn" id="prevCh">← Phần trước</button>
+      <button class="nav-btn primary" id="nextCh">Phần tiếp →</button>
     </nav>
+    <section class="rel-blog"><h2 class="cmt-title">Bài viết liên quan</h2><div class="rel-blog-grid" id="relBlogGrid"></div></section><section class="cmt-sec">
+      <h2 class="cmt-title">Cảm nhận độc giả</h2>
+      <form class="cmt-box" id="cmtForm">
+        <div class="cmt-top">
+          <span id="cmtUserLbl">Đăng nhập để chia sẻ cảm nhận</span>
+        </div>
+        <textarea class="cmt-area" id="cmtText" placeholder="Viết cảm nhận của bạn về bài viết này..." required></textarea>
+        <div style="display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid var(--line);">
+          <button type="submit" class="nav-btn primary" style="height:34px;padding:0 16px;font-size:12.5px;">Gửi cảm nhận</button>
+        </div>
+      </form>
+      <div class="cmt-list" id="cmtList"></div>
+    </section>
   </article>
 
   <footer style="border-top:1px solid var(--line);padding:22px 24px;text-align:center;font-size:12.5px;color:var(--mute);">
@@ -321,7 +375,7 @@
   const book = OurStory.getBook(params.get('id'));
   let chIdx = Math.max(0, Math.min(book.chapters.length - 1, Number(params.get('ch')) || 0));
 
-  document.getElementById('backBook').href = `book.html?id=${book.id}`;
+  document.getElementById('backBook').href = 'catalog.html';
   document.getElementById('rTitle').textContent = book.title;
   document.getElementById('rAuthor').textContent = book.author;
 
@@ -348,35 +402,54 @@
   const nextCh = document.getElementById('nextCh');
 
   function renderChapter() {
-    const ch = book.chapters[chIdx];
-    document.title = `${ch.title} — ${book.title} | Our Story`;
-    document.getElementById('chKicker').textContent = `${book.title} · ${chIdx + 1} / ${book.chapters.length}`;
-    document.getElementById('chTitle').textContent = ch.title;
-    document.getElementById('chBody').innerHTML = ch.body.map(p => `<p>${p}</p>`).join('');
+    document.title = ` ${book.title} — Our Story `.trim();
+    const totalWords = book.chapters.reduce((s, ch) => s + (ch.body || []).join(' ').split(/\s+/).length, 0);
+    const mins = Math.max(2, Math.round(totalWords / 200));
+    document.getElementById('chKicker').textContent = ` ${book.category} · ${book.year} · ~${mins} phút đọc `.trim();
+    document.getElementById('chTitle').textContent = book.title;
+    document.getElementById('blogHeroImg').innerHTML = (book.coverDataUrl || !book.isUserBook) ? `<img src='${OurStory.getCoverSrc(book)}' alt='${book.title}' />` : '';
+    document.getElementById('blogHeroImg').style.display = (book.coverDataUrl || !book.isUserBook) ? 'block' : 'none';
+    document.getElementById('blogLead').textContent = book.note || '';
+    document.getElementById('blogTags').innerHTML = (book.tags || []).map(t => `<span class="blog-tag">#${t}</span>`).join('');
+
+    document.getElementById('chBody').innerHTML = book.chapters.map((ch, i) => {
+      const bodyHtml = ch.html ? ch.html : ch.body.map(p => `<p>${p}</p>`).join('');
+      const heading = book.chapters.length > 1 ? `<h2 class="blog-sec-h" id="sec-${i}">${ch.title}</h2>` : '';
+      return heading + bodyHtml;
+    }).join('');
+
     tocList.innerHTML = book.chapters.map((c, i) => `
-      <button class="toc-item ${i === chIdx ? 'active' : ''}" data-ch="${i}">
+      <button class="toc-item ${i === 0 ? 'active' : ''}" data-ch="${i}">
         <span>${c.title}</span>
         <span class="toc-num">${String(i + 1).padStart(2, '0')}</span>
       </button>
     `).join('');
-    prevCh.disabled = chIdx === 0;
-    nextCh.textContent = chIdx === book.chapters.length - 1 ? 'Hoàn thành · Về trang sách →' : 'Chương tiếp →';
-    OurStory.setProgress(book.id, chIdx);
-    history.replaceState(null, '', `reader.html?id=${book.id}&ch=${chIdx}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 
+    const rel = OurStory.BOOKS.filter(b => b.id !== book.id && b.category === book.category).slice(0, 3);
+    document.getElementById('relBlogGrid').innerHTML = rel.map(r => `
+      <a class="rel-blog-card" href="reader.html?id=${r.id}" style="display:flex;align-items:center;gap:12px;">
+        <div style="width:48px;aspect-ratio:1/1.327;border-radius:4px 6px 6px 4px;overflow:hidden;flex-shrink:0;background:${r.cover};box-shadow:0 4px 10px rgba(0,0,0,.14);">
+          ${(r.coverDataUrl || !r.isUserBook) ? `<img src="${OurStory.getCoverSrc(r)}" alt="${r.title}" style="width:100%;height:100%;object-fit:cover;display:block;" />` : ''}
+        </div>
+        <div style="min-width:0;">
+          <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:600;">${r.category}</div>
+          <div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:15px;margin-top:2px;line-height:1.25;">${r.title}</div>
+          <div style="font-size:12px;color:var(--mute);margin-top:3px;">${r.author}</div>
+        </div>
+      </a>
+    `).join('');
+
+    OurStory.setProgress(book.id, 0);
+  }
   tocList.addEventListener('click', e => {
     const btn = e.target.closest('.toc-item');
     if (!btn) return;
-    chIdx = Number(btn.dataset.ch);
-    renderChapter();
-    setTocOpen(false);
+    const sec = document.getElementById('sec-' + btn.dataset.ch); if (sec) sec.scrollIntoView({ behavior: 'smooth' }); setTocOpen(false);
   });
   prevCh.addEventListener('click', () => { if (chIdx > 0) { chIdx--; renderChapter(); } });
   nextCh.addEventListener('click', () => {
     if (chIdx < book.chapters.length - 1) { chIdx++; renderChapter(); }
-    else location.href = `book.html?id=${book.id}`;
+    else location.href = 'catalog.html';
   });
 
   // Preferences
@@ -452,7 +525,7 @@
     const liked = OurStory.isChapterLiked(book.id, chIdx);
     likeBtn.classList.toggle('liked', liked);
     document.getElementById('likeHeart').textContent = liked ? '♥' : '♡';
-    document.getElementById('likeLabel').textContent = liked ? 'Đã thả tim' : 'Thả tim chương này';
+    document.getElementById('likeLabel').textContent = liked ? 'Đã thả tim' : 'Thả tim bài viết';
     document.getElementById('likeCount').textContent = OurStory.getChapterLikeCount(book.id, chIdx);
   }
   function spawnHearts(btn) {
@@ -486,6 +559,67 @@
 
   renderAffiliate();
   syncLike();
+
+  // Author bar (Follow + Save)
+  document.getElementById('artAv').textContent = (book.author.trim()[0] || 'T').toUpperCase();
+  document.getElementById('artAuthor').innerHTML = `<a href="author.html?name=${encodeURIComponent(book.author)}" style="text-decoration:underline;text-underline-offset:3px;">${book.author}</a>`;
+  document.getElementById('artSub').textContent = `${book.category} · ${book.year} · ♥ ${OurStory.getChapterLikeCount(book.id, 0)}`;
+
+  const followBtn = document.getElementById('followBtn');
+  const saveBtn = document.getElementById('saveBtn');
+  function syncMetaBtns() {
+    const fl = OurStory.isFollowing(book.author);
+    followBtn.classList.toggle('on', fl);
+    followBtn.textContent = fl ? 'Đang theo dõi ✓' : '+ Theo dõi';
+    const sv = OurStory.getShelf().has(book.id);
+    saveBtn.classList.toggle('saved', sv);
+    saveBtn.textContent = sv ? '✓ Đã lưu' : 'Lưu';
+  }
+  syncMetaBtns();
+  followBtn.addEventListener('click', () => {
+    const run = () => { OurStory.toggleFollow(book.author); syncMetaBtns(); };
+    if (window.OurStoryAuth && !OurStoryAuth.getUser()) { OurStoryAuth.openAuthModal(null, `Đăng nhập để theo dõi tác giả ${book.author}.`, run); return; }
+    run();
+  });
+  saveBtn.addEventListener('click', () => {
+    const run = () => { OurStory.toggleShelf(book.id); syncMetaBtns(); };
+    if (window.OurStoryAuth && !OurStoryAuth.getUser()) { OurStoryAuth.openAuthModal(null, 'Đăng nhập để lưu bài viết vào Tủ sách.', run); return; }
+    run();
+  });
+
+  // Inline Comments (blog style, no star ratings)
+  function syncCmtUser() {
+    const u = window.OurStoryAuth ? OurStoryAuth.getUser() : null;
+    document.getElementById('cmtUserLbl').innerHTML = u
+      ? `Bình luận với tên <strong style="color:var(--ink);">${u.name}</strong>`
+      : 'Đăng nhập để chia sẻ cảm nhận';
+  }
+  function renderComments() {
+    document.getElementById('cmtList').innerHTML = OurStory.getComments(book.id).map(c => `
+      <div class="cmt-item">
+        <div class="cmt-av">${(c.name.trim()[0] || 'Đ').toUpperCase()}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px;">
+            <strong>${c.name}</strong>
+            <span style="color:var(--mute);font-size:11.5px;">${c.date}</span>
+          </div>
+          <p style="font-size:13.5px;line-height:1.55;">${c.text.replace(/</g, '&lt;')}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderComments();
+  window.addEventListener('load', syncCmtUser);
+  window.addEventListener('ourstory:authchange', syncCmtUser);
+  document.getElementById('cmtForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const txt = document.getElementById('cmtText').value.trim(); if (!txt) return;
+    const post = u => { OurStory.addComment(book.id, u.name, 5, txt); document.getElementById('cmtText').value = ''; syncCmtUser(); renderComments(); };
+    const u = window.OurStoryAuth ? OurStoryAuth.getUser() : null;
+    if (!u) { OurStoryAuth.openAuthModal(null, 'Đăng nhập để chia sẻ cảm nhận về bài viết này.', post); return; }
+    post(u);
+  });
+
   const origRender = renderChapter;
   renderChapter = function() {
     origRender();
@@ -501,5 +635,8 @@
 <script src="auth.js"></script>
 </body>
 </html>
+
+
+
 
 
