@@ -19,7 +19,7 @@ window.OurStory = (() => {
         'https://homimart.vn/san-pham/mat-na-ngu-cap-am-phuc-hoi-dem',
         'https://homimart.vn/san-pham/kem-duong-tay-huong-tra-trang'
       ],
-      note: 'Những ô cửa sổ sáng đèn trong một khu tập thể cũ, nơi sáu mươi mảnh đời lặng lẽ giao nhau qua từng bức tường mỏng.',
+      note: 'Những ô cửa sáng đèn trong khu tập thể cũ, nơi các mảnh đời lặng lẽ giao nhau.',
       chapters: [
         { title: 'Chương 1: Tiếng mưa trên mái ngói', body: [
           'Cơn mưa đầu mùa bao giờ cũng đến mà không báo trước. Mới bốn giờ chiều, bầu trời phía sau dãy nhà tập thể B4 đã sẫm lại như một tờ giấy thấm mực loang. Từ ban công tầng ba, An nghe rõ tiếng hạt nước rơi lách tách lên những chậu dương xỉ khô khốc suốt mấy tuần nắng gắt.',
@@ -81,7 +81,7 @@ window.OurStory = (() => {
       pages: 204, year: 2023, score: 4.9, reads: 15600, hot: false,
       cover: '#1f4a3a', spine: '#163629', endpaper: '#efe6d4',
       tags: ['Thiên nhiên', 'Tĩnh lặng', 'Trăng'],
-      note: 'Hành trình đi tìm căn tính qua mười hai mùa đi qua những thành phố xa lạ, viết bằng giọng thơ trầm lắng.',
+      note: 'Hành trình tìm lại căn tính qua mười hai mùa đi qua những thành phố xa lạ.',
       chapters: [
         { title: 'Khúc 1: Cánh cổng khép hờ', body: [
           'Sau mỗi giấc ngủ dài có một khu vườn / cánh cổng sắt phủ đầy dây thường xuân / trăng lưỡi liềm treo thấp ngang vai / soi rõ lối mòn chưa ai đặt chân tới.',
@@ -119,7 +119,7 @@ window.OurStory = (() => {
       pages: 228, year: 2024, score: 4.8, reads: 16900, hot: true,
       cover: '#1e3f73', spine: '#142c52', endpaper: '#f4f1ea',
       tags: ['Đêm khuya', 'Hành trình', 'Gặp gỡ'],
-      note: 'Vì sao có những bức thư đọc lên thấy lạnh và có những dòng chữ luôn ấm áp? Tuyển tập truyện ngắn theo bốn mùa.',
+      note: 'Tuyển tập truyện ngắn bốn mùa về những bức thư ấm áp giữa đêm khuya.',
       chapters: [
         { title: 'Toa số 4: Ánh đèn vàng', body: [
           'Ba giờ sáng, chuyến tàu Thống Nhất lướt qua một thị trấn nhỏ đang ngủ say. Trong toa ghế mềm, hầu hết hành khách đã kéo rèm ngủ, chỉ còn hai người ngồi đối diện nhau bên khung cửa kính phản chiếu ánh đèn vàng.',
@@ -214,7 +214,7 @@ window.OurStory = (() => {
       pages: 264, year: 2022, score: 4.9, reads: 19200, hot: true,
       cover: '#f4efe6', spine: '#d6cfc0', endpaper: '#b83b2a',
       tags: ['Biên tập', 'Sách', 'Nghề viết'],
-      note: 'Câu chuyện về một người biên tập già và bản thảo cuối cùng trong đời ông — chân thành, không màu mè.',
+      note: 'Câu chuyện chân thành về người biên tập già và bản thảo cuối cùng trong đời.',
       chapters: [
         { title: 'Chương 1: Dải ruy-băng đỏ', body: [
           'Suốt bốn mươi năm làm biên tập ở nhà xuất bản cũ, ông Phong có một thói quen không đổi: luôn đặt một dải ruy-băng lụa màu đỏ thẫm vào đúng trang giấy khiến tim ông khẽ chững lại.',

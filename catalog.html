@@ -272,15 +272,26 @@
   }
   .shelf-stage {
     position: relative;
-    padding: 28px 28px 0;
+    padding: 24px 24px 0;
     border-radius: 16px 16px 4px 4px;
     background: linear-gradient(180deg, rgba(206, 194, 174, .09) 0%, rgba(244, 241, 234, .02) 68%, rgba(146, 120, 88, .08) 100%);
     box-shadow: inset 0 3px 12px rgba(72, 54, 32, .04);
   }
+  .shelf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--mute);
+  }
   .shelf-books {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
+    gap: 22px;
     align-items: end;
     position: relative;
     z-index: 2;
@@ -291,20 +302,20 @@
     height: 20px;
     border-radius: 2px 2px 7px 7px;
     background:
-      repeating-linear-gradient(90deg, rgba(255, 245, 228, .06) 0 2px, rgba(64, 42, 20, .05) 2px 7px, transparent 7px 18px),
-      linear-gradient(180deg, #b8946e 0%, #9b7752 28%, #83603e 76%, #684a2d 100%);
+      repeating-linear-gradient(90deg, rgba(255, 245, 228, .04) 0 2px, rgba(64, 42, 20, .05) 2px 7px, transparent 7px 18px),
+      linear-gradient(180deg, #a68562 0%, #92714f 34%, #7e5e3e 78%, #684b2f 100%);
     box-shadow:
-      inset 0 1.5px 0 rgba(255, 242, 220, .42),
-      inset 0 -2px 3px rgba(42, 26, 10, .35),
-      0 14px 26px -8px rgba(46, 30, 14, .28),
+      inset 0 1px 0 rgba(255, 242, 220, .18),
+      inset 0 -2px 3px rgba(42, 26, 10, .32),
+      0 14px 26px -8px rgba(46, 30, 14, .26),
       0 3px 6px rgba(46, 30, 14, .14);
     z-index: 3;
   }
   .shelf-labels {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
-    padding: 18px 28px 0;
+    gap: 22px;
+    padding: 18px 24px 0;
   }
   .book-slot {
     position: relative;
@@ -337,23 +348,23 @@
     position: relative;
     display: block;
     width: 100%;
-    max-width: 190px;
+    max-width: 224px;
     aspect-ratio: 1 / 1.327;
     transform-style: preserve-3d;
-    transform: rotateY(-24deg) translateZ(0);
+    transform: rotateY(20deg) translateZ(0);
     transition: transform .55s var(--spring);
     cursor: pointer;
   }
   .book-slot:hover .book3d {
-    transform: translateY(-20px) translateZ(48px) rotateY(-4deg) scale(1.06);
+    transform: translateY(-18px) translateZ(44px) rotateY(4deg) scale(1.06);
   }
   .book3d-spine {
     position: absolute;
     top: 0; bottom: 0; left: 0;
     width: 22px;
     transform-origin: left center;
-    transform: rotateY(-90deg);
-    border-radius: 3px 0 0 3px;
+    transform: rotateY(90deg);
+    border-radius: 2px 0 0 2px;
     box-shadow: inset -4px 0 10px rgba(0, 0, 0, .28), inset 2px 0 4px rgba(255, 255, 255, .2);
   }
   .book3d-pages {
@@ -361,7 +372,7 @@
     top: 3px; bottom: 3px; right: 0;
     width: 20px;
     transform-origin: right center;
-    transform: rotateY(90deg);
+    transform: rotateY(-90deg);
     background: repeating-linear-gradient(90deg, #f5efe2 0 1px, #dfd4be 1px 2px);
     box-shadow: inset 0 0 8px rgba(40, 28, 12, .18);
   }
@@ -400,7 +411,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    max-width: 196px;
+    max-width: 224px;
     margin: 0 auto;
     width: 100%;
   }
@@ -477,7 +488,7 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 18px 16px 16px 20px;
-    background: linear-gradient(180deg, rgba(16,14,12,.38) 0%, rgba(16,14,12,0) 36%, rgba(16,14,12,0) 70%, rgba(16,14,12,.45) 100%);
+    background: linear-gradient(180deg, rgba(16,14,12,.42) 0%, rgba(16,14,12,0) 38%, rgba(16,14,12,0) 64%, rgba(16,14,12,.58) 100%);
     color: #fbf8f1;
   }
   .cv-title {
@@ -558,13 +569,15 @@
     margin-top: 4px;
   }
   .card-note {
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 12.5px;
+    line-height: 1.48;
     color: #46433e;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    min-height: 37px;
   }
   .card-actions {
     margin-top: auto;
@@ -840,6 +853,7 @@
                   <a class="card-title" href="book.html?id=${b.id}">${b.title}</a>
                   <div class="card-author">${b.author}</div>
                 </div>
+                <p class="card-note" style="font-size:12.5px;">${b.note}</p>
                 <div class="card-actions" style="padding-top:4px;">
                   <a class="btn-read" href="reader.html?id=${b.id}" style="display:inline-flex;align-items:center;justify-content:center;height:32px;font-size:12px;">Đọc ngay</a>
                   <button class="btn-save ${isSaved ? 'saved' : ''}" data-save="${b.id}">${isSaved ? '✓ Đã lưu' : 'Lưu'}</button>
