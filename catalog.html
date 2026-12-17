@@ -1,0 +1,907 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Danh mục tác phẩm — Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --card: #fbfaf6;
+    --ink: #141414;
+    --mute: #86827a;
+    --line: rgba(20, 20, 20, .1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+    --out: cubic-bezier(.16, 1, .3, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.24  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font-family: inherit; color: inherit; background: none; border: none; outline: none; }
+  button { cursor: pointer; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 241, 234, .88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .left-nav { display: flex; align-items: center; gap: 18px; }
+  .wordmark {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: .88;
+    letter-spacing: -.04em;
+  }
+  .back-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mute);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    transition: color .2s, border-color .2s;
+  }
+  .back-link:hover { color: var(--ink); border-color: rgba(20, 20, 20, .3); }
+
+  .search-pill {
+    flex: 1;
+    max-width: 380px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .search-pill:focus-within { border-color: rgba(20, 20, 20, .32); }
+  .search-pill svg { width: 15px; height: 15px; color: var(--mute); flex-shrink: 0; }
+  .search-pill input { flex: 1; min-width: 0; font-size: 13.5px; }
+  .search-pill input::placeholder { color: var(--mute); }
+
+  .right-nav { display: flex; align-items: center; gap: 8px; }
+  .write-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: transform .2s var(--spring);
+  }
+  .write-btn:hover { transform: translateY(-1px); }
+  .shelf-pill {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s var(--spring), border-color .2s;
+  }
+  .shelf-pill:hover { border-color: rgba(20, 20, 20, .35); transform: translateY(-1px); }
+  .shelf-pill svg { width: 17px; height: 17px; }
+  .shelf-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--paper);
+  }
+  .shelf-count[data-zero="true"] { display: none; }
+
+  /* Main */
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 28px 80px;
+  }
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--mute);
+    margin-bottom: 6px;
+  }
+  .page-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -.04em;
+    line-height: 1.04;
+  }
+  .page-sub {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--mute);
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .chip:hover { border-color: rgba(20, 20, 20, .3); }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .sort-wrap { position: relative; }
+  .sort-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .sort-btn:hover, .sort-wrap.open .sort-btn {
+    border-color: rgba(20, 20, 20, .3);
+    box-shadow: 0 4px 14px rgba(20, 20, 20, .06);
+  }
+  .sort-chev {
+    width: 12px; height: 12px; color: var(--mute);
+    transition: transform .22s var(--out);
+  }
+  .sort-wrap.open .sort-chev { transform: rotate(180deg); }
+  .sort-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 190px;
+    background: rgba(251, 250, 246, .97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 16px 38px rgba(20, 20, 20, .14);
+    padding: 6px;
+    opacity: 0;
+    transform: translateY(-6px) scale(.97);
+    pointer-events: none;
+    transition: opacity .18s var(--out), transform .18s var(--out);
+    z-index: 40;
+  }
+  .sort-wrap.open .sort-menu {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .sort-opt {
+    width: 100%;
+    text-align: left;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background .15s;
+  }
+  .sort-opt:hover { background: rgba(20, 20, 20, .06); }
+  .sort-opt.active { background: var(--ink); color: #fff; }
+  .sort-opt.active::after { content: "✓"; font-size: 12px; }
+
+  /* Real 3D Bookshelf Layout */
+  .shelf-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 54px;
+  }
+  .shelf-row {
+    position: relative;
+  }
+  .shelf-stage {
+    position: relative;
+    padding: 28px 28px 0;
+    border-radius: 16px 16px 4px 4px;
+    background: linear-gradient(180deg, rgba(206, 194, 174, .09) 0%, rgba(244, 241, 234, .02) 68%, rgba(146, 120, 88, .08) 100%);
+    box-shadow: inset 0 3px 12px rgba(72, 54, 32, .04);
+  }
+  .shelf-books {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    align-items: end;
+    position: relative;
+    z-index: 2;
+    perspective: 1400px;
+  }
+  .shelf-plank {
+    position: relative;
+    height: 20px;
+    border-radius: 2px 2px 7px 7px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 245, 228, .06) 0 2px, rgba(64, 42, 20, .05) 2px 7px, transparent 7px 18px),
+      linear-gradient(180deg, #b8946e 0%, #9b7752 28%, #83603e 76%, #684a2d 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 242, 220, .42),
+      inset 0 -2px 3px rgba(42, 26, 10, .35),
+      0 14px 26px -8px rgba(46, 30, 14, .28),
+      0 3px 6px rgba(46, 30, 14, .14);
+    z-index: 3;
+  }
+  .shelf-labels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    padding: 18px 28px 0;
+  }
+  .book-slot {
+    position: relative;
+    perspective: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: cardIn .55s var(--out) both;
+  }
+  /* Grounded contact shadow directly beneath each standing book */
+  .book-slot::after {
+    content: "";
+    width: 82%;
+    max-width: 168px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(38, 24, 10, .44) 0%, rgba(38, 24, 10, .16) 52%, transparent 78%);
+    filter: blur(2.5px);
+    pointer-events: none;
+    transition: transform .45s var(--out), opacity .45s var(--out);
+  }
+  .book-slot:hover::after {
+    transform: scaleX(.86);
+    opacity: .42;
+  }
+
+  /* 3D Standing Book */
+  .book3d {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    aspect-ratio: 1 / 1.327;
+    transform-style: preserve-3d;
+    transform: rotateY(-24deg) translateZ(0);
+    transition: transform .55s var(--spring);
+    cursor: pointer;
+  }
+  .book-slot:hover .book3d {
+    transform: translateY(-20px) translateZ(48px) rotateY(-4deg) scale(1.06);
+  }
+  .book3d-spine {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 22px;
+    transform-origin: left center;
+    transform: rotateY(-90deg);
+    border-radius: 3px 0 0 3px;
+    box-shadow: inset -4px 0 10px rgba(0, 0, 0, .28), inset 2px 0 4px rgba(255, 255, 255, .2);
+  }
+  .book3d-pages {
+    position: absolute;
+    top: 3px; bottom: 3px; right: 0;
+    width: 20px;
+    transform-origin: right center;
+    transform: rotateY(90deg);
+    background: repeating-linear-gradient(90deg, #f5efe2 0 1px, #dfd4be 1px 2px);
+    box-shadow: inset 0 0 8px rgba(40, 28, 12, .18);
+  }
+  .book3d-front {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px 8px 8px 2px;
+    overflow: hidden;
+    transform-origin: left center;
+    transition: transform .5s var(--spring), box-shadow .4s var(--out);
+    box-shadow:
+      12px 14px 24px rgba(30, 20, 10, .32),
+      0 2px 4px rgba(30, 20, 10, .2);
+  }
+  .book-slot:hover .book3d-front {
+    transform: rotateY(-12deg);
+    box-shadow: 18px 28px 46px rgba(30, 20, 10, .38);
+  }
+  .book3d-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .book3d-front::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 3.5%; width: 2%;
+    background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.22) 55%, rgba(0,0,0,.1));
+    z-index: 2; pointer-events: none;
+  }
+  .book3d-front::after {
+    content: ""; position: absolute; inset: -30%; z-index: 3; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.32) 48%, rgba(255,255,255,0) 64%);
+    transform: translateX(-60%);
+    transition: transform .65s var(--out);
+  }
+  .book-slot:hover .book3d-front::after {
+    transform: translateX(45%);
+  }
+
+  .label-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 196px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hot-inline {
+    font-size: 10.5px; font-weight: 600; color: #c84b31;
+    background: rgba(200, 75, 49, .1); padding: 2px 7px; border-radius: 999px;
+  }
+  @media (max-width: 980px) {
+    .shelf-stage { padding: 20px 14px 0; }
+    .shelf-books, .shelf-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .shelf-labels { padding: 16px 14px 0; }
+  }
+  @media (max-width: 520px) {
+    .shelf-books, .shelf-labels { gap: 14px; }
+    .book3d { transform: rotateY(-14deg); }
+    .cv-title { font-size: 15px; }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    perspective: 900px;
+    animation: cardIn .55s var(--out) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .cover-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.327;
+    border-radius: 4px 10px 10px 4px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(30, 24, 16, .14), inset 0 0 0 1px rgba(20, 20, 20, .06);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform .22s ease-out, box-shadow .35s var(--out);
+  }
+  .cover-box::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.32), rgba(255,255,255,0) 55%);
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .cover-box:hover::after { opacity: 1; }
+  .cover-box:hover {
+    box-shadow: 0 24px 44px rgba(30, 24, 16, .24);
+  }
+  .cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cover-box::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 3.2%; width: 1.8%;
+    background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.18) 55%, rgba(0,0,0,.1));
+    z-index: 2;
+    pointer-events: none;
+  }
+  .cv-typo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 16px 16px 20px;
+    background: linear-gradient(180deg, rgba(16,14,12,.38) 0%, rgba(16,14,12,0) 36%, rgba(16,14,12,0) 70%, rgba(16,14,12,.45) 100%);
+    color: #fbf8f1;
+  }
+  .cv-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    max-width: 94%;
+    text-wrap: balance;
+    text-shadow: 0 2px 10px rgba(0,0,0,.3);
+  }
+  .cv-title.cat-novel {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    font-size: 17.5px;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+  }
+  .cv-title.cat-poem {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 17.5px;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+  }
+  .cv-author {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: .92;
+  }
+  .hot-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    background: rgba(20, 20, 20, .82);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    font-size: 11px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 600;
+  }
+  .card-meta-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .card-meta-score { flex-shrink: 0; color: var(--ink); font-weight: 600; }
+  .label-head {
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .card-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 15.5px;
+    letter-spacing: -.02em;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+  .card-author {
+    font-size: 12.5px;
+    color: var(--mute);
+    margin-top: 4px;
+  }
+  .card-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #46433e;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-actions {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    gap: 8px;
+  }
+  .btn-read {
+    flex: 1;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .btn-save {
+    height: 32px;
+    min-width: 78px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .btn-save.saved {
+    background: #1f6f43;
+    border-color: #1f6f43;
+    color: #fff;
+  }
+
+  /* Reader Modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(20, 20, 20, .48);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: min(620px, 100%);
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+    padding: 28px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .modal-body {
+    margin-top: 20px;
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: #2c2a27;
+  }
+  .modal-body p + p { margin-top: 14px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 200;
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 999px;
+    transition: opacity .25s, transform .25s var(--spring);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 720px) {
+    .topbar { padding: 12px 16px; flex-wrap: wrap; }
+    .search-pill { order: 3; max-width: 100%; flex-basis: 100%; }
+    .wrap { padding: 24px 16px 60px; }
+    .sort-menu { right: auto; left: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left-nav">
+      <a href="index.html" class="wordmark">Our<br />Story</a>
+      <a href="index.html" class="back-link">← Trang chủ</a>
+    </div>
+    <div class="search-pill">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="9" cy="9" r="6" /><path d="M13.5 13.5L17.5 17.5" />
+      </svg>
+      <input id="qInput" type="text" placeholder="Tìm tên tác phẩm, tác giả, thể loại..." autocomplete="off" />
+    </div>
+    <div class="right-nav">
+      <a href="write.html" class="write-btn" style="display:inline-flex;align-items:center;">✎ Viết truyện</a>
+      <a href="profile.html" class="shelf-pill" title="Trang cá nhân" aria-label="Trang cá nhân">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+        </svg>
+        <span class="shelf-count" id="shelfCount" data-zero="true">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <div class="kicker">Thư viện Our Story</div>
+        <h1 class="page-title">Danh mục tác phẩm</h1>
+        <p class="page-sub">Khám phá toàn bộ tiểu thuyết, truyện ngắn, thơ ca và tản văn từ cộng đồng tác giả.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="chips" id="catChips">
+        <button class="chip active" data-cat="all">Tất cả (12)</button>
+        <button class="chip" data-cat="Tiểu thuyết">Tiểu thuyết</button>
+        <button class="chip" data-cat="Truyện ngắn">Truyện ngắn</button>
+        <button class="chip" data-cat="Thơ ca">Thơ ca</button>
+        <button class="chip" data-cat="Tản văn">Tản văn</button>
+      </div>
+      <div class="sort-wrap" id="sortWrap">
+        <button class="sort-btn" id="sortBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span id="sortLabel">Đang hot nhất</span>
+          <svg class="sort-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 4.5L6 8l3.5-3.5" />
+          </svg>
+        </button>
+        <div class="sort-menu" id="sortMenu" role="listbox">
+          <button class="sort-opt active" data-val="hot">Đang hot nhất</button>
+          <button class="sort-opt" data-val="score">Đánh giá cao nhất</button>
+          <button class="sort-opt" data-val="year">Mới xuất bản</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="shelf-rows" id="bookGrid"></section>
+  </main>
+
+  <footer style="border-top:1px solid var(--line);padding:22px 28px;text-align:center;font-size:12.5px;color:var(--mute);">
+    © 2026 Our Story · Thiết kế bởi <a href="http://vitechdigital.vn/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;">VitechDigital</a>
+  </footer>
+
+  <div class="modal-bg" id="readerModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="kicker" id="mKicker"></div>
+          <h2 id="mTitle" style="font-family:'Inter Tight',sans-serif;font-size:28px;letter-spacing:-.03em;"></h2>
+          <div id="mAuthor" style="font-size:14px;color:var(--mute);margin-top:4px;"></div>
+        </div>
+        <button class="modal-close" id="mClose" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body" id="mBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const BOOKS = OurStory.BOOKS;
+  const grid = document.getElementById('bookGrid');
+  const qInput = document.getElementById('qInput');
+  const sortWrap = document.getElementById('sortWrap');
+  const sortBtn = document.getElementById('sortBtn');
+  const sortLabel = document.getElementById('sortLabel');
+  const sortMenu = document.getElementById('sortMenu');
+  const shelfCount = document.getElementById('shelfCount');
+  const toastEl = document.getElementById('toast');
+
+  let cat = 'all';
+  let q = '';
+  let sortBy = 'hot';
+
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let toastT;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function render() {
+    const saved = OurStory.getShelf();
+    shelfCount.textContent = saved.size;
+    shelfCount.dataset.zero = saved.size === 0 ? 'true' : 'false';
+
+    let list = BOOKS.filter(b => {
+      if (cat !== 'all' && b.category !== cat) return false;
+      if (q && !norm(`${b.title} ${b.author} ${b.category}`).includes(norm(q))) return false;
+      return true;
+    });
+    list.sort((a, b) => sortBy === 'score' ? b.score - a.score : sortBy === 'year' ? b.year - a.year : b.reads - a.reads);
+
+    const perShelf = window.innerWidth <= 980 ? 2 : 4;
+    const chunks = [];
+    for (let i = 0; i < list.length; i += perShelf) chunks.push(list.slice(i, i + perShelf));
+
+    if (!chunks.length) {
+      grid.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--mute);">Không tìm thấy tác phẩm nào phù hợp.</div>`;
+      return;
+    }
+
+    grid.innerHTML = chunks.map((row, rIdx) => `
+      <div class="shelf-row">
+        <div class="shelf-stage">
+          <div class="shelf-books">
+            ${row.map((b, cIdx) => {
+              const catCls = b.category === 'Tiểu thuyết' ? 'cat-novel' : (b.category === 'Thơ ca' ? 'cat-poem' : '');
+              return `
+              <div class="book-slot" style="animation-delay:${Math.min((rIdx * perShelf + cIdx) * 45, 420)}ms;">
+                <a class="book3d" href="book.html?id=${b.id}" aria-label="${b.title}">
+                  <span class="book3d-spine" style="background:${b.spine || b.cover};"></span>
+                  <span class="book3d-pages"></span>
+                  <span class="book3d-front" style="background:${b.cover};">
+                    ${(b.coverDataUrl || !b.isUserBook) ? `<img src="${OurStory.getCoverSrc(b)}" alt="${b.title}" loading="lazy" />` : ''}
+                    <span class="cv-typo">
+                      <span class="cv-title ${catCls}">${b.title}</span>
+                      <span class="cv-author">${b.author}</span>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            `;
+            }).join('')}
+          </div>
+        </div>
+        <div class="shelf-plank" aria-hidden="true"></div>
+        <div class="shelf-labels">
+          ${row.map(b => {
+            const isSaved = saved.has(b.id);
+            return `
+              <div class="label-slot">
+                <div class="card-meta">
+                  <span class="card-meta-left"><span>${b.category}</span>${b.hot ? '<span class="hot-inline">🔥 Hot</span>' : ''}</span>
+                  <span class="card-meta-score">★ ${b.score.toFixed(1)}</span>
+                </div>
+                <div class="label-head">
+                  <a class="card-title" href="book.html?id=${b.id}">${b.title}</a>
+                  <div class="card-author">${b.author}</div>
+                </div>
+                <div class="card-actions" style="padding-top:4px;">
+                  <a class="btn-read" href="reader.html?id=${b.id}" style="display:inline-flex;align-items:center;justify-content:center;height:32px;font-size:12px;">Đọc ngay</a>
+                  <button class="btn-save ${isSaved ? 'saved' : ''}" data-save="${b.id}">${isSaved ? '✓ Đã lưu' : 'Lưu'}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('catChips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    cat = btn.dataset.cat;
+    document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('active', c === btn));
+  render();
+  });
+  qInput.addEventListener('input', () => { q = qInput.value.trim(); render(); });
+  sortBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = sortWrap.classList.toggle('open');
+    sortBtn.setAttribute('aria-expanded', open);
+  });
+  sortMenu.addEventListener('click', e => {
+    const opt = e.target.closest('.sort-opt');
+    if (!opt) return;
+    sortBy = opt.dataset.val;
+    sortLabel.textContent = opt.textContent;
+    sortMenu.querySelectorAll('.sort-opt').forEach(o => o.classList.toggle('active', o === opt));
+    sortWrap.classList.remove('open');
+    sortBtn.setAttribute('aria-expanded', 'false');
+  render();
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#sortWrap')) {
+      sortWrap.classList.remove('open');
+      sortBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  grid.addEventListener('click', e => {
+    const saveBtn = e.target.closest('[data-save]');
+    if (!saveBtn) return;
+    const bookId = saveBtn.dataset.save;
+    const runSave = () => {
+      const { added } = OurStory.toggleShelf(bookId);
+      showToast(added ? 'Đã lưu vào tủ sách' : 'Đã gỡ khỏi tủ sách');
+    render();
+    };
+    if (window.OurStoryAuth && !OurStoryAuth.getUser()) {
+      OurStoryAuth.openAuthModal(null, 'Đăng nhập để lưu tác phẩm vào Tủ sách của bạn.', runSave);
+      return;
+    }
+    runSave();
+  });
+
+render();
+})();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
+

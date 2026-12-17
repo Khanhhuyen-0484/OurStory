@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chi tiết tác phẩm — Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --card: #fbfaf6;
+    --ink: #141414;
+    --mute: #86827a;
+    --line: rgba(20, 20, 20, .1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.24  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea, select { font-family: inherit; color: inherit; background: none; border: none; outline: none; }
+  button { cursor: pointer; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 241, 234, .88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .left-nav { display: flex; align-items: center; gap: 14px; }
+  .wordmark { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 22px; line-height: .88; letter-spacing: -.04em; }
+  .nav-pill {
+    font-size: 13px; font-weight: 500; color: var(--mute);
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+    transition: color .2s, border-color .2s;
+  }
+  .nav-pill:hover { color: var(--ink); border-color: rgba(20, 20, 20, .3); }
+  .right-nav { display: flex; align-items: center; gap: 8px; }
+  .shelf-pill {
+    position: relative;
+    width: 36px; height: 36px; border-radius: 50%; background: var(--card);
+    border: 1px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: transform .2s var(--spring), border-color .2s;
+  }
+  .shelf-pill:hover { border-color: rgba(20, 20, 20, .35); transform: translateY(-1px); }
+  .shelf-pill svg { width: 17px; height: 17px; }
+  .shelf-count {
+    position: absolute; top: -4px; right: -4px;
+    min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-size: 10px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 2px solid var(--paper);
+  }
+  .shelf-count[data-zero="true"] { display: none; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 28px 90px; }
+
+  /* Hero section */
+  .detail-hero {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 44px;
+    align-items: start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cover-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.327;
+    border-radius: 4px 12px 12px 4px;
+    overflow: hidden;
+    box-shadow: 0 22px 48px rgba(30, 24, 16, .22), inset 0 0 0 1px rgba(20, 20, 20, .06);
+    transition: transform .22s ease-out, box-shadow .3s ease;
+    will-change: transform;
+  }
+  .cover-wrap::after {
+    content: ""; position: absolute; inset: -30%; z-index: 3; pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.32), rgba(255,255,255,0) 55%);
+    opacity: 0; transition: opacity .25s;
+  }
+  .cover-wrap:hover::after { opacity: 1; }
+  .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover-wrap::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 3.2%; width: 1.8%;
+    background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.18) 55%, rgba(0,0,0,.1));
+    z-index: 2;
+  }
+  .cv-typo {
+    position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 22px 18px 18px 24px;
+    background: linear-gradient(180deg, rgba(16,14,12,.38) 0%, rgba(16,14,12,0) 36%, rgba(16,14,12,0) 70%, rgba(16,14,12,.45) 100%);
+    color: #fbf8f1;
+  }
+  .cv-title { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.06; letter-spacing: -.03em; }
+  .cv-author { font-size: 13px; font-weight: 500; opacity: .92; }
+
+  .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+  .title { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.04; letter-spacing: -.04em; margin-top: 8px; }
+  .author { font-size: 16px; color: var(--mute); margin-top: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { font-size: 12px; padding: 4px 11px; border-radius: 999px; background: rgba(20, 20, 20, .06); color: #3a3834; font-weight: 500; }
+
+  .stats {
+    margin-top: 22px; padding: 14px 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .stat-k { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); margin-bottom: 4px; }
+  .stat-v { font-size: 15px; font-weight: 600; }
+
+  .synopsis { margin-top: 20px; font-size: 15.5px; line-height: 1.68; color: #34322e; }
+
+  .actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-primary {
+    height: 46px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: #fff;
+    font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .2s var(--spring);
+  }
+  .btn-primary:hover { transform: translateY(-1px) scale(1.02); }
+  .btn-outline {
+    height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(20, 20, 20, .25);
+    background: var(--card); font-size: 14px; font-weight: 500;
+  }
+  .btn-outline.saved { background: #1f6f43; border-color: #1f6f43; color: #fff; }
+
+  /* Two-column lower section */
+  .lower {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 40px;
+  }
+  .sec-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -.02em;
+    margin-bottom: 16px;
+  }
+
+  /* Chapters — refined editorial list */
+  .ch-list {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .ch-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    transition: background .18s;
+  }
+  .ch-item:last-child { border-bottom: none; }
+  .ch-item:hover { background: rgba(20, 20, 20, .035); }
+  .ch-num {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--mute);
+    width: 24px;
+    flex-shrink: 0;
+  }
+  .ch-name { font-weight: 500; font-size: 15px; flex: 1; }
+  .ch-badge {
+    font-size: 12px; color: var(--mute); font-weight: 500;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .ch-badge.current {
+    background: rgba(31, 111, 67, .1);
+    color: #1f6f43;
+    font-weight: 600;
+  }
+
+  /* Comments — clean editorial composer + interactive stars */
+  .cmt-form {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .cmt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .cmt-input {
+    flex: 1; padding: 8px 0; border-bottom: 1px solid var(--line);
+    font-size: 13.5px; transition: border-color .2s;
+  }
+  .cmt-input:focus { border-bottom-color: var(--ink); }
+  .star-picker { display: inline-flex; gap: 2px; }
+  .star-btn {
+    font-size: 18px; color: rgba(20, 20, 20, .18);
+    transition: color .15s, transform .15s var(--spring);
+    padding: 0 1px;
+  }
+  .star-btn.on { color: #d4961a; }
+  .star-btn:hover { transform: scale(1.18); }
+  .cmt-area {
+    width: 100%; min-height: 74px; resize: vertical;
+    font-size: 14px; line-height: 1.55; padding: 4px 0;
+  }
+  .cmt-area::placeholder, .cmt-input::placeholder { color: var(--mute); }
+  .cmt-foot { display: flex; justify-content: flex-end; padding-top: 8px; border-top: 1px solid var(--line); }
+
+  .cmt-list {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  }
+  .cmt-card {
+    padding: 16px 18px; border-bottom: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .cmt-card:last-child { border-bottom: none; }
+  .cmt-av {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(20, 20, 20, .08); color: var(--ink);
+    font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .cmt-body { flex: 1; min-width: 0; }
+  .cmt-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 4px; }
+  .cmt-name { font-weight: 600; }
+  .cmt-stars { color: #d4961a; font-size: 11.5px; margin-left: 6px; letter-spacing: 1px; }
+  .cmt-date { color: var(--mute); font-size: 11.5px; }
+  .cmt-text { font-size: 13.5px; line-height: 1.55; color: #3a3834; }
+
+  /* Related */
+  .related-sec { margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--line); }
+  .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+  .rel-card { display: flex; flex-direction: column; gap: 8px; }
+  .rel-cover {
+    aspect-ratio: 1 / 1.327; border-radius: 4px 8px 8px 4px; overflow: hidden;
+    box-shadow: 0 8px 20px rgba(30, 24, 16, .14); transition: transform .25s var(--spring);
+  }
+  .rel-card:hover .rel-cover { transform: translateY(-4px); }
+  .rel-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rel-title { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 15px; }
+  .rel-author { font-size: 12.5px; color: var(--mute); }
+
+  @media (max-width: 780px) {
+    .detail-hero { grid-template-columns: 1fr; gap: 24px; }
+    .cover-wrap { max-width: 240px; margin: 0 auto; }
+    .lower { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .topbar { padding: 12px 16px; }
+    .wrap { padding: 24px 16px 64px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left-nav">
+      <a href="index.html" class="wordmark">Our<br />Story</a>
+      <a href="catalog.html" class="nav-pill">← Danh mục</a>
+    </div>
+    <div class="right-nav">
+      <a href="profile.html" class="shelf-pill" title="Trang cá nhân" aria-label="Trang cá nhân">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+        </svg>
+        <span class="shelf-count" id="shelfCount" data-zero="true">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="detail-hero">
+      <div class="cover-wrap" id="coverWrap"></div>
+      <div>
+        <div class="kicker" id="bKicker"></div>
+        <h1 class="title" id="bTitle"></h1>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <div class="author" id="bAuthor" style="margin-top:0;"></div>
+          <button type="button" id="followBtn" style="height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:500;">+ Theo dõi</button>
+        </div>
+        <div class="tags" id="bTags"></div>
+        <div class="stats">
+          <div><div class="stat-k">Số trang</div><div class="stat-v" id="bPages"></div></div>
+          <div><div class="stat-k">Số chương</div><div class="stat-v" id="bChCount"></div></div>
+          <div><div class="stat-k">Lượt đọc</div><div class="stat-v" id="bReads"></div></div>
+          <div><div class="stat-k">Đánh giá</div><div class="stat-v" id="bScore"></div></div>
+        </div>
+        <p class="synopsis" id="bNote"></p>
+        <div class="actions">
+          <a class="btn-primary" id="readBtn" href="#">Đọc từ đầu →</a>
+          <button class="btn-outline" id="saveBtn">Lưu vào tủ sách</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div>
+        <h2 class="sec-title">Mục lục</h2>
+        <div class="ch-list" id="chList"></div>
+      </div>
+
+      <div>
+        <h2 class="sec-title">Cảm nhận độc giả</h2>
+        <form class="cmt-form" id="cmtForm">
+          <div class="cmt-top">
+            <span id="cmtUserLabel" style="font-size:13px;font-weight:500;color:var(--mute);">Đăng nhập để gửi cảm nhận</span>
+            <div class="star-picker" id="starPicker" aria-label="Đánh giá sao">
+              <button type="button" class="star-btn on" data-v="1">★</button>
+              <button type="button" class="star-btn on" data-v="2">★</button>
+              <button type="button" class="star-btn on" data-v="3">★</button>
+              <button type="button" class="star-btn on" data-v="4">★</button>
+              <button type="button" class="star-btn on" data-v="5">★</button>
+            </div>
+          </div>
+          <textarea class="cmt-area" id="cmtText" placeholder="Chia sẻ cảm nhận của bạn về tác phẩm này..." required></textarea>
+          <div class="cmt-foot">
+            <button class="btn-primary" type="submit" style="height:36px;padding:0 18px;font-size:13px;">Gửi cảm nhận</button>
+          </div>
+        </form>
+        <div class="cmt-list" id="cmtList"></div>
+      </div>
+    </section>
+
+    <section class="related-sec">
+      <h2 class="sec-title">Tác phẩm cùng thể loại</h2>
+      <div class="rel-grid" id="relGrid"></div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--line);padding:22px 28px;text-align:center;font-size:12.5px;color:var(--mute);">
+    © 2026 Our Story · Thiết kế bởi <a href="http://vitechdigital.vn/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;">VitechDigital</a>
+  </footer>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const book = OurStory.getBook(params.get('id'));
+  document.title = `${book.title} — Our Story`;
+
+  const shelfCount = document.getElementById('shelfCount');
+  const saveBtn = document.getElementById('saveBtn');
+  const readBtn = document.getElementById('readBtn');
+
+  function syncShelf() {
+    const s = OurStory.getShelf();
+    shelfCount.textContent = s.size;
+    shelfCount.dataset.zero = s.size === 0 ? 'true' : 'false';
+    const isSaved = s.has(book.id);
+    saveBtn.classList.toggle('saved', isSaved);
+    saveBtn.textContent = isSaved ? 'Đã lưu vào tủ sách ✓' : 'Lưu vào tủ sách';
+  }
+  syncShelf();
+  saveBtn.addEventListener('click', () => {
+    const runSave = () => { OurStory.toggleShelf(book.id); syncShelf(); };
+    if (window.OurStoryAuth && !OurStoryAuth.getUser()) {
+      OurStoryAuth.openAuthModal(null, 'Đăng nhập để lưu tác phẩm vào Tủ sách của bạn.', runSave);
+      return;
+    }
+    runSave();
+  });
+
+  const coverWrapEl = document.getElementById('coverWrap');
+  coverWrapEl.style.background = book.cover;
+  coverWrapEl.addEventListener('pointermove', e => {
+    const r = coverWrapEl.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    coverWrapEl.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    coverWrapEl.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    coverWrapEl.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 14).toFixed(1)}deg) rotateY(${((px - 0.5) * 16).toFixed(1)}deg) scale(1.02)`;
+  });
+  coverWrapEl.addEventListener('pointerleave', () => { coverWrapEl.style.transform = ''; });
+  coverWrapEl.innerHTML = `
+    ${(book.coverDataUrl || !book.isUserBook) ? `<img src="${OurStory.getCoverSrc(book)}" alt="${book.title}" />` : ''}
+    <div class="cv-typo">
+      <div class="cv-title">${book.title}</div>
+      <div class="cv-author">${book.author}</div>
+    </div>
+  `;
+  document.getElementById('bKicker').textContent = `${book.category} · ${book.year}`;
+  document.getElementById('bTitle').textContent = book.title;
+  document.getElementById('bAuthor').textContent = `Tác giả: ${book.author}`;
+  const followBtn = document.getElementById('followBtn');
+  function syncFollow() {
+    const fl = OurStory.isFollowing(book.author);
+    followBtn.textContent = fl ? 'Đang theo dõi ✓' : '+ Theo dõi';
+    followBtn.style.background = fl ? 'var(--ink)' : 'var(--card)';
+    followBtn.style.color = fl ? '#fff' : 'var(--ink)';
+    followBtn.style.borderColor = fl ? 'var(--ink)' : 'var(--line)';
+  }
+  syncFollow();
+  followBtn.addEventListener('click', () => {
+    const runFollow = () => { OurStory.toggleFollow(book.author); syncFollow(); };
+    if (window.OurStoryAuth && !OurStoryAuth.getUser()) {
+      OurStoryAuth.openAuthModal(null, `Đăng nhập để theo dõi tác giả ${book.author}.`, runFollow);
+      return;
+    }
+    runFollow();
+  });
+  document.getElementById('bTags').innerHTML = book.tags.map(t => `<span class="tag">#${t}</span>`).join('');
+  document.getElementById('bPages').textContent = `${book.pages} trang`;
+  document.getElementById('bChCount').textContent = `${book.chapters.length} chương`;
+  document.getElementById('bReads').textContent = `${(book.reads / 1000).toFixed(1)}k`;
+  document.getElementById('bScore').textContent = `★ ${book.score.toFixed(1)}`;
+  document.getElementById('bNote').textContent = book.note;
+
+  const prog = OurStory.getProgress(book.id);
+  const startCh = prog ? prog.chIdx : 0;
+  readBtn.href = `reader.html?id=${book.id}&ch=${startCh}`;
+  readBtn.textContent = prog ? `Đọc tiếp (${book.chapters[startCh].title.split(':')[0]}) →` : 'Đọc từ đầu →';
+
+  document.getElementById('chList').innerHTML = book.chapters.map((ch, i) => `
+    <a class="ch-item" href="reader.html?id=${book.id}&ch=${i}">
+      <span class="ch-num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="ch-name">${ch.title}</span>
+      <span class="ch-badge ${prog && prog.chIdx === i ? 'current' : ''}">
+        ${prog && prog.chIdx === i ? 'Đang đọc dở' : 'Đọc →'}
+      </span>
+    </a>
+  `).join('');
+
+  let selectedRate = 5;
+  const starPicker = document.getElementById('starPicker');
+  starPicker.addEventListener('click', e => {
+    const b = e.target.closest('.star-btn');
+    if (!b) return;
+    selectedRate = Number(b.dataset.v);
+    starPicker.querySelectorAll('.star-btn').forEach(s => s.classList.toggle('on', Number(s.dataset.v) <= selectedRate));
+  });
+
+  function renderComments() {
+    const list = OurStory.getComments(book.id);
+    document.getElementById('cmtList').innerHTML = list.map(c => `
+      <div class="cmt-card">
+        <div class="cmt-av">${(c.name.trim()[0] || 'Đ').toUpperCase()}</div>
+        <div class="cmt-body">
+          <div class="cmt-head">
+            <span><span class="cmt-name">${c.name}</span><span class="cmt-stars">${'★'.repeat(c.rating)}</span></span>
+            <span class="cmt-date">${c.date}</span>
+          </div>
+          <p class="cmt-text">${c.text.replace(/</g, '&lt;')}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderComments();
+
+  function syncCmtUser() {
+    const u = window.OurStoryAuth ? OurStoryAuth.getUser() : null;
+    const lbl = document.getElementById('cmtUserLabel');
+    if (u) {
+      lbl.innerHTML = `Đăng với tên <strong style="color:var(--ink);">${u.name}</strong>`;
+    } else {
+      lbl.textContent = 'Đăng nhập để chia sẻ cảm nhận';
+    }
+  }
+  window.addEventListener('load', syncCmtUser);
+  window.addEventListener('ourstory:authchange', syncCmtUser);
+
+  document.getElementById('cmtForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = document.getElementById('cmtText').value.trim();
+    if (!text) return;
+    const postComment = (u) => {
+      OurStory.addComment(book.id, u.name, selectedRate, text);
+      document.getElementById('cmtText').value = '';
+      syncCmtUser();
+      renderComments();
+    };
+    const u = window.OurStoryAuth ? OurStoryAuth.getUser() : null;
+    if (!u) {
+      OurStoryAuth.openAuthModal(null, 'Đăng nhập để chia sẻ cảm nhận về tác phẩm này.', postComment);
+      return;
+    }
+    postComment(u);
+  });
+
+  const related = OurStory.BOOKS.filter(b => b.category === book.category && b.id !== book.id);
+  document.getElementById('relGrid').innerHTML = related.map(r => `
+    <a class="rel-card" href="book.html?id=${r.id}">
+      <div class="rel-cover" style="background:${r.cover}"><img src="covers/${r.id}.jpg" alt="${r.title}" /></div>
+      <div class="rel-title">${r.title}</div>
+      <div class="rel-author">${r.author}</div>
+    </a>
+  `).join('');
+})();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

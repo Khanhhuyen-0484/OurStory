@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Đọc tác phẩm — Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --surface: #fbfaf6;
+    --ink: #1b1a18;
+    --mute: #7e7a72;
+    --line: rgba(20, 20, 20, .1);
+    --font-size: 18px;
+    --reader-font: 'Lora', Georgia, serif;
+  }
+  body[data-theme="light"] {
+    --bg: #ffffff; --surface: #f7f7f5; --ink: #141414; --mute: #737373; --line: rgba(0,0,0,.09);
+  }
+  body[data-theme="dark"] {
+    --bg: #161615; --surface: #20201e; --ink: #e8e5dd; --mute: #969288; --line: rgba(255,255,255,.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    transition: background .25s, color .25s;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, select { font-family: inherit; color: inherit; background: none; border: none; outline: none; cursor: pointer; }
+
+  /* Reading Progress Bar */
+  .prog-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--ink); z-index: 100; transition: width .1s;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .pill {
+    height: 34px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 13px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .book-meta { min-width: 0; }
+  .book-meta b {
+    display: block; font-family: 'Inter Tight', sans-serif; font-size: 15px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .book-meta span { font-size: 12px; color: var(--mute); }
+
+  .top-right { display: flex; align-items: center; gap: 8px; position: relative; }
+
+  /* TOC Slide-out Drawer */
+  .toc-bg {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(20, 20, 20, .35);
+    backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .toc-bg.open { opacity: 1; pointer-events: auto; }
+  .toc-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 95;
+    width: min(320px, 86vw);
+    background: var(--surface);
+    border-left: 1px solid var(--line);
+    box-shadow: -16px 0 44px rgba(0, 0, 0, .14);
+    transform: translateX(100%);
+    transition: transform .32s cubic-bezier(.16, 1, .3, 1);
+    display: flex; flex-direction: column;
+  }
+  .toc-drawer.open { transform: translateX(0); }
+  .toc-head {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .toc-book { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .toc-thumb {
+    width: 38px; aspect-ratio: 1 / 1.327; border-radius: 3px 5px 5px 3px;
+    overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0, 0, 0, .16);
+  }
+  .toc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .toc-book b { display: block; font-family: 'Inter Tight', sans-serif; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toc-book span { font-size: 12px; color: var(--mute); }
+  .toc-close {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+  }
+  .toc-label {
+    padding: 14px 20px 8px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--mute);
+  }
+  .toc-list {
+    flex: 1; overflow-y: auto; padding: 6px 12px 24px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .toc-item {
+    width: 100%; text-align: left; padding: 11px 12px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 500; line-height: 1.35;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: background .15s;
+  }
+  .toc-item:hover { background: rgba(128, 128, 128, .1); }
+  .toc-item.active { background: var(--ink); color: var(--bg); }
+  .toc-num { font-size: 11.5px; opacity: .6; flex-shrink: 0; }
+
+  /* Settings Popover */
+  .prefs-pop {
+    position: absolute; top: calc(100% + 10px); right: 0; width: 260px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .18); padding: 16px;
+    display: none; flex-direction: column; gap: 14px; z-index: 80;
+  }
+  .prefs-pop.open { display: flex; }
+  .pref-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); font-weight: 600; margin-bottom: 6px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .seg-btn {
+    height: 32px; border-radius: 8px; border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 500;
+  }
+  .seg-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* Reader Article */
+  .reader {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 24px 110px;
+  }
+  .ch-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--mute); font-weight: 600; }
+  .ch-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    margin-top: 8px;
+    margin-bottom: 36px;
+  }
+  .ch-body {
+    font-family: var(--reader-font);
+    font-size: var(--font-size);
+    line-height: 1.88;
+  }
+  .ch-body p + p { margin-top: 1.35em; }
+
+  /* Affiliate Product Card (subtle editorial style) */
+  .like-row { margin-top: 44px; display: flex; align-items: center; justify-content: center; }
+  .like-btn { height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: transform .2s, border-color .2s, background .2s, color .2s; }
+  .like-btn:hover { border-color: rgba(20,20,20,.3); transform: scale(1.03); }
+  .like-btn.liked { background: #c83e37; border-color: #c83e37; color: #fff; }
+  .aff-card { margin-top: 22px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .aff-swatch {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #fff;
+  }
+  .aff-info { flex: 1; min-width: 0; }
+  .aff-kicker {
+    font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--mute);
+  }
+  .aff-name {
+    font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px;
+    margin-top: 2px; line-height: 1.25;
+  }
+  .aff-desc { font-size: 12.5px; color: var(--mute); margin-top: 3px; line-height: 1.45; }
+  .aff-cta {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
+  }
+  .aff-price { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 15px; }
+  .aff-btn {
+    height: 34px; padding: 0 14px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+
+  /* Bottom Chapter Navigation */
+  .ch-nav {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-btn {
+    height: 44px; padding: 0 20px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 13.5px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .nav-btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .nav-btn:disabled { opacity: .35; pointer-events: none; }
+
+  @media (max-width: 640px) {
+    .topbar { padding: 10px 14px; }
+    .book-meta { display: none; }
+    .reader { padding: 36px 18px 80px; }
+    .aff-card { flex-direction: column; align-items: flex-start; }
+    .aff-cta { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
+  }
+  .ch-fade { animation: chFade .45s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes chFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .float-heart { position: fixed; pointer-events: none; z-index: 200; color: #c83e37; font-size: 16px; animation: heartUp .95s cubic-bezier(.16, 1, .3, 1) forwards; }
+  @keyframes heartUp { 0% { opacity: 1; transform: translate(0, 0) scale(.6); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); } }
+</style>
+</head>
+<body data-theme="paper">
+  <div class="prog-bar" id="progBar"></div>
+
+  <header class="topbar">
+    <div class="top-left">
+      <a class="pill" id="backBook" href="catalog.html">← Chi tiết</a>
+      <div class="book-meta">
+        <b id="rTitle"></b>
+        <span id="rAuthor"></span>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <button class="pill" id="prefsBtn">Aa Cài đặt</button>
+      <button class="pill" id="tocBtn" aria-label="Mở mục lục">☰ Mục lục</button>
+      <div class="prefs-pop" id="prefsPop">
+        <div>
+          <div class="pref-label">Màu nền đọc</div>
+          <div class="seg" id="themeSeg">
+            <button class="seg-btn" data-theme="paper">Giấy ấm</button>
+            <button class="seg-btn" data-theme="light">Sáng</button>
+            <button class="seg-btn" data-theme="dark">Ban đêm</button>
+          </div>
+        </div>
+        <div>
+          <div class="pref-label">Cỡ chữ (<span id="sizeVal">18</span>px)</div>
+          <div class="seg2">
+            <button class="seg-btn" id="sizeDown">A−</button>
+            <button class="seg-btn" id="sizeUp">A+</button>
+          </div>
+        </div>
+        <div>
+          <div class="pref-label">Kiểu chữ</div>
+          <div class="seg2" id="fontSeg">
+            <button class="seg-btn" data-font="serif">Có chân (Lora)</button>
+            <button class="seg-btn" data-font="sans">Không chân</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toc-bg" id="tocBg"></div>
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục">
+    <div class="toc-head">
+      <div class="toc-book">
+        <div class="toc-thumb" id="tocThumb"></div>
+        <div style="min-width:0;">
+          <b id="tocTitle"></b>
+          <span id="tocAuthor"></span>
+        </div>
+      </div>
+      <button class="toc-close" id="tocClose" aria-label="Đóng mục lục">×</button>
+    </div>
+    <div class="toc-label">Mục lục chương</div>
+    <div class="toc-list" id="tocList"></div>
+  </aside>
+
+  <article class="reader">
+    <div class="ch-kicker" id="chKicker"></div>
+    <h1 class="ch-title" id="chTitle"></h1>
+    <div class="ch-body" id="chBody"></div>
+
+    <div class="like-row"><button class="like-btn" id="likeBtn" type="button"><span id="likeHeart">♡</span><span id="likeLabel">Thả tim chương này</span><strong id="likeCount">0</strong></button></div>
+
+    <aside class="aff-card" id="affCard" aria-label="Gợi ý sản phẩm"></aside>
+
+    <nav class="ch-nav">
+      <button class="nav-btn" id="prevCh">← Chương trước</button>
+      <button class="nav-btn primary" id="nextCh">Chương tiếp →</button>
+    </nav>
+  </article>
+
+  <footer style="border-top:1px solid var(--line);padding:22px 24px;text-align:center;font-size:12.5px;color:var(--mute);">
+    © 2026 Our Story · Thiết kế bởi <a href="http://vitechdigital.vn/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;">VitechDigital</a>
+  </footer>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const book = OurStory.getBook(params.get('id'));
+  let chIdx = Math.max(0, Math.min(book.chapters.length - 1, Number(params.get('ch')) || 0));
+
+  document.getElementById('backBook').href = `book.html?id=${book.id}`;
+  document.getElementById('rTitle').textContent = book.title;
+  document.getElementById('rAuthor').textContent = book.author;
+
+  // TOC Drawer
+  const tocBg = document.getElementById('tocBg');
+  const tocDrawer = document.getElementById('tocDrawer');
+  const tocList = document.getElementById('tocList');
+  document.getElementById('tocThumb').style.background = book.cover;
+  document.getElementById('tocThumb').innerHTML = (book.coverDataUrl || !book.isUserBook)
+    ? `<img src="${OurStory.getCoverSrc(book)}" alt="${book.title}" />` : '';
+  document.getElementById('tocTitle').textContent = book.title;
+  document.getElementById('tocAuthor').textContent = book.author;
+
+  function setTocOpen(open) {
+    tocBg.classList.toggle('open', open);
+    tocDrawer.classList.toggle('open', open);
+  }
+  document.getElementById('tocBtn').addEventListener('click', () => setTocOpen(true));
+  document.getElementById('tocClose').addEventListener('click', () => setTocOpen(false));
+  tocBg.addEventListener('click', () => setTocOpen(false));
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') setTocOpen(false); });
+
+  const prevCh = document.getElementById('prevCh');
+  const nextCh = document.getElementById('nextCh');
+
+  function renderChapter() {
+    const ch = book.chapters[chIdx];
+    document.title = `${ch.title} — ${book.title} | Our Story`;
+    document.getElementById('chKicker').textContent = `${book.title} · ${chIdx + 1} / ${book.chapters.length}`;
+    document.getElementById('chTitle').textContent = ch.title;
+    document.getElementById('chBody').innerHTML = ch.body.map(p => `<p>${p}</p>`).join('');
+    tocList.innerHTML = book.chapters.map((c, i) => `
+      <button class="toc-item ${i === chIdx ? 'active' : ''}" data-ch="${i}">
+        <span>${c.title}</span>
+        <span class="toc-num">${String(i + 1).padStart(2, '0')}</span>
+      </button>
+    `).join('');
+    prevCh.disabled = chIdx === 0;
+    nextCh.textContent = chIdx === book.chapters.length - 1 ? 'Hoàn thành · Về trang sách →' : 'Chương tiếp →';
+    OurStory.setProgress(book.id, chIdx);
+    history.replaceState(null, '', `reader.html?id=${book.id}&ch=${chIdx}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tocList.addEventListener('click', e => {
+    const btn = e.target.closest('.toc-item');
+    if (!btn) return;
+    chIdx = Number(btn.dataset.ch);
+    renderChapter();
+    setTocOpen(false);
+  });
+  prevCh.addEventListener('click', () => { if (chIdx > 0) { chIdx--; renderChapter(); } });
+  nextCh.addEventListener('click', () => {
+    if (chIdx < book.chapters.length - 1) { chIdx++; renderChapter(); }
+    else location.href = `book.html?id=${book.id}`;
+  });
+
+  // Preferences
+  const prefs = OurStory.getPrefs();
+  function applyPrefs() {
+    document.body.dataset.theme = prefs.theme;
+    document.documentElement.style.setProperty('--font-size', prefs.size + 'px');
+    document.documentElement.style.setProperty('--reader-font', prefs.font === 'serif' ? "'Lora', Georgia, serif" : "'Inter', sans-serif");
+    document.getElementById('sizeVal').textContent = prefs.size;
+    document.querySelectorAll('#themeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === prefs.theme));
+    document.querySelectorAll('#fontSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.font === prefs.font));
+    OurStory.savePrefs(prefs);
+  }
+  applyPrefs();
+
+  const prefsPop = document.getElementById('prefsPop');
+  document.getElementById('prefsBtn').addEventListener('click', e => { e.stopPropagation(); prefsPop.classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('.top-right')) prefsPop.classList.remove('open'); });
+  document.getElementById('themeSeg').addEventListener('click', e => {
+    const b = e.target.closest('.seg-btn'); if (!b) return;
+    prefs.theme = b.dataset.theme; applyPrefs();
+  });
+  document.getElementById('fontSeg').addEventListener('click', e => {
+    const b = e.target.closest('.seg-btn'); if (!b) return;
+    prefs.font = b.dataset.font; applyPrefs();
+  });
+  document.getElementById('sizeDown').addEventListener('click', () => { prefs.size = Math.max(14, prefs.size - 1); applyPrefs(); });
+  document.getElementById('sizeUp').addEventListener('click', () => { prefs.size = Math.min(26, prefs.size + 1); applyPrefs(); });
+
+  // Scroll progress bar
+  const progBar = document.getElementById('progBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '100%';
+  }, { passive: true });
+
+  renderChapter();
+
+  // Render 1 subtle cosmetics affiliate card per chapter (rotates across author's links)
+  const prods = OurStory.getProductsForBook(book);
+  function renderAffiliate() {
+    const prod = prods[chIdx % prods.length];
+    const affUrl = OurStory.getAffiliateUrl(prod, book);
+    const kickerText = prod.isCustom
+      ? `Gợi ý từ tác giả ${book.author} · ${prod.brand}`
+      : ` ${prod.badge} · ${prod.brand} `.trim();
+    const supportNote = prod.isCustom
+      ? `✦ Link do tác giả <strong>${book.author}</strong> đính kèm — mua qua đây để ủng hộ tác giả tiếp tục sáng tác.`
+      : `✦ Gợi ý đồng hành đọc sách từ <strong>${prod.brand}</strong> · Một phần doanh thu được chia sẻ ủng hộ tác giả <strong>${book.author}</strong>.`;
+
+    const thumbHtml = prod.image
+      ? `<div class="aff-swatch" style="padding:0;overflow:hidden;background:#fff;border:1px solid var(--line);"><img src="${prod.image}" alt="${prod.name}" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>`
+      : `<div class="aff-swatch" style="background:linear-gradient(135deg, ${prod.color}, ${prod.accent});">✦</div>`;
+
+    document.getElementById('affCard').innerHTML = `
+      ${thumbHtml}
+      <div class="aff-info">
+        <div class="aff-kicker">${kickerText}</div>
+        <div class="aff-name">${prod.name}</div>
+        <div class="aff-desc">${supportNote}</div>
+      </div>
+      <div class="aff-cta">
+        <span class="aff-price">${prod.price}</span>
+        <a class="aff-btn" id="affLinkBtn" href="${affUrl}" target="_blank" rel="noopener">Ủng hộ tác giả ↗</a>
+      </div>
+    `;
+    document.getElementById('affLinkBtn').addEventListener('click', () => {
+      OurStory.recordAffClick(book.id);
+    });
+  }
+  const likeBtn = document.getElementById('likeBtn');
+  function syncLike() {
+    const liked = OurStory.isChapterLiked(book.id, chIdx);
+    likeBtn.classList.toggle('liked', liked);
+    document.getElementById('likeHeart').textContent = liked ? '♥' : '♡';
+    document.getElementById('likeLabel').textContent = liked ? 'Đã thả tim' : 'Thả tim chương này';
+    document.getElementById('likeCount').textContent = OurStory.getChapterLikeCount(book.id, chIdx);
+  }
+  function spawnHearts(btn) {
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = 0; i < 8; i++) {
+      const h = document.createElement('span');
+      h.className = 'float-heart';
+      h.textContent = '♥';
+      h.style.left = cx + 'px';
+      h.style.top = cy + 'px';
+      h.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
+      h.style.setProperty('--dy', `${-45 - Math.random() * 65}px`);
+      h.style.setProperty('--rot', `${(Math.random() - 0.5) * 40}deg`);
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 980);
+    }
+  }
+  likeBtn.addEventListener('click', () => {
+    const runLike = () => {
+      const liked = OurStory.toggleChapterLike(book.id, chIdx);
+      syncLike();
+      if (liked) spawnHearts(likeBtn);
+    };
+    if (window.OurStoryAuth && !OurStoryAuth.getUser()) {
+      OurStoryAuth.openAuthModal(null, 'Đăng nhập để thả tim ủng hộ tác giả.', runLike);
+      return;
+    }
+    runLike();
+  });
+
+  renderAffiliate();
+  syncLike();
+  const origRender = renderChapter;
+  renderChapter = function() {
+    origRender();
+    renderAffiliate();
+    syncLike();
+    const art = document.querySelector('.reader');
+    art.classList.remove('ch-fade');
+    void art.offsetWidth;
+    art.classList.add('ch-fade');
+  };
+})();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
+
+

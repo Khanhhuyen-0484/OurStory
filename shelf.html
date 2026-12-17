@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tủ sách của bạn — Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --card: #fbfaf6;
+    --ink: #141414;
+    --mute: #86827a;
+    --line: rgba(20, 20, 20, .1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: 'Inter', sans-serif; min-height: 100vh;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 900;
+    opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.24  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(244, 241, 234, .88); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line); padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .left-nav { display: flex; align-items: center; gap: 14px; }
+  .wordmark { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 22px; line-height: .88; letter-spacing: -.04em; }
+  .nav-pill { font-size: 13px; font-weight: 500; color: var(--mute); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); }
+  .nav-pill:hover { color: var(--ink); border-color: rgba(20, 20, 20, .3); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 38px 28px 80px; }
+  .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+  .page-title { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 48px); letter-spacing: -.04em; margin-top: 6px; }
+
+  .tabs { display: flex; gap: 8px; margin-top: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .tab {
+    height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); font-size: 13.5px; font-weight: 500;
+  }
+  .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .card-top { display: flex; gap: 14px; }
+  .thumb {
+    width: 72px; aspect-ratio: 1 / 1.327; border-radius: 4px 7px 7px 4px;
+    overflow: hidden; flex-shrink: 0; box-shadow: 0 6px 14px rgba(0, 0, 0, .14);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .info { min-width: 0; flex: 1; }
+  .c-cat { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); font-weight: 600; }
+  .c-title { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 17px; margin-top: 2px; line-height: 1.2; }
+  .c-author { font-size: 12.5px; color: var(--mute); margin-top: 2px; }
+  .prog-track { height: 5px; border-radius: 999px; background: rgba(20, 20, 20, .08); overflow: hidden; margin-top: 10px; }
+  .prog-fill { height: 100%; background: var(--ink); border-radius: 999px; }
+  .prog-txt { font-size: 11.5px; color: var(--mute); margin-top: 4px; }
+
+  .c-actions { display: flex; gap: 8px; }
+  .btn-read {
+    flex: 1; height: 36px; border-radius: 999px; background: var(--ink); color: #fff;
+    font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-rm {
+    height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line);
+    font-size: 12.5px; color: var(--mute);
+  }
+  .btn-rm:hover { color: var(--ink); border-color: rgba(20, 20, 20, .3); }
+
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 56px 20px;
+    background: var(--card); border: 1px dashed var(--line); border-radius: 18px;
+  }
+  .empty p { color: var(--mute); font-size: 14.5px; margin-bottom: 16px; }
+  .empty a {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 20px;
+    border-radius: 999px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left-nav">
+      <a href="index.html" class="wordmark">Our<br />Story</a>
+      <a href="index.html" class="nav-pill">Trang chủ</a>
+      <a href="catalog.html" class="nav-pill">Danh mục</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="kicker">Không gian cá nhân</div>
+    <h1 class="page-title">Tủ sách của bạn</h1>
+
+    <div class="tabs">
+      <button class="tab active" id="tabReading">Đang đọc dở</button>
+      <button class="tab" id="tabSaved">Đã lưu</button>
+    </div>
+
+    <section class="grid" id="grid"></section>
+  </main>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  let tab = 'reading';
+  const grid = document.getElementById('grid');
+  const tabReading = document.getElementById('tabReading');
+  const tabSaved = document.getElementById('tabSaved');
+
+  function render() {
+    const progAll = OurStory.getProgressAll();
+    const saved = OurStory.getShelf();
+
+    if (tab === 'reading') {
+      const items = Object.entries(progAll)
+        .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
+        .map(([id, p]) => ({ book: OurStory.getBook(id), p }));
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty"><p>Bạn chưa đọc tác phẩm nào. Hãy chọn một cuốn trong danh mục để bắt đầu nhé.</p><a href="catalog.html">Khám phá danh mục →</a></div>`;
+        return;
+      }
+      grid.innerHTML = items.map(({ book, p }) => {
+        const pct = Math.round(((p.chIdx + 1) / p.total) * 100);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <a class="thumb" href="book.html?id=${book.id}" style="background:${book.cover}"><img src="covers/${book.id}.jpg" alt="${book.title}" /></a>
+              <div class="info">
+                <div class="c-cat">${book.category}</div>
+                <a class="c-title" href="book.html?id=${book.id}">${book.title}</a>
+                <div class="c-author">${book.author}</div>
+                <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+                <div class="prog-txt">Chương ${p.chIdx + 1}/${p.total} (${pct}%)</div>
+              </div>
+            </div>
+            <div class="c-actions">
+              <a class="btn-read" href="reader.html?id=${book.id}&ch=${p.chIdx}">Đọc tiếp →</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    } else {
+      const items = [...saved].map(id => OurStory.getBook(id));
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty"><p>Tủ sách lưu trữ của bạn đang trống.</p><a href="catalog.html">Tìm sách để lưu →</a></div>`;
+        return;
+      }
+      grid.innerHTML = items.map(book => `
+        <article class="card">
+          <div class="card-top">
+            <a class="thumb" href="book.html?id=${book.id}" style="background:${book.cover}"><img src="covers/${book.id}.jpg" alt="${book.title}" /></a>
+            <div class="info">
+              <div class="c-cat">${book.category}</div>
+              <a class="c-title" href="book.html?id=${book.id}">${book.title}</a>
+              <div class="c-author">${book.author}</div>
+            </div>
+          </div>
+          <div class="c-actions">
+            <a class="btn-read" href="reader.html?id=${book.id}">Đọc ngay</a>
+            <button class="btn-rm" data-rm="${book.id}">Gỡ</button>
+          </div>
+        </article>
+      `).join('');
+    }
+  }
+
+  tabReading.addEventListener('click', () => { tab = 'reading'; tabReading.classList.add('active'); tabSaved.classList.remove('active'); render(); });
+  tabSaved.addEventListener('click', () => { tab = 'saved'; tabSaved.classList.add('active'); tabReading.classList.remove('active'); render(); });
+  grid.addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm]');
+    if (!rm) return;
+    OurStory.toggleShelf(rm.dataset.rm);
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
