@@ -770,8 +770,6 @@
       </div>
     </div>
 
-    <section class="feat-card" id="featCard"></section>
-
     <div class="controls">
       <div class="chips" id="catChips">
         <button class="chip active" data-cat="all">Tất cả (12)</button>
@@ -921,27 +919,7 @@
     if (!btn) return;
     cat = btn.dataset.cat;
     document.querySelectorAll('#catChips .chip').forEach(c => c.classList.toggle('active', c === btn));
-  // Render Featured Blog Post banner
-  const feat = BOOKS[10] || BOOKS[0];
-  document.getElementById('featCard').innerHTML = `
-    <a class="feat-cover" href="reader.html?id=${feat.id}" style="background:${feat.cover};">
-      <img src="${OurStory.getCoverSrc(feat)}" alt="${feat.title}" />
-    </a>
-    <div>
-      <span class="feat-kicker">✦ Bài viết nổi bật tuần này · ${feat.category}</span>
-      <a class="feat-title" href="reader.html?id=${feat.id}">${feat.title}</a>
-      <p class="feat-note">${feat.note}</p>
-      <div class="feat-foot">
-        <a class="feat-author" href="author.html?name=${encodeURIComponent(feat.author)}">
-          <span class="feat-av">${(feat.author.trim()[0] || 'T').toUpperCase()}</span>
-          <span><strong style="color:var(--ink);">${feat.author}</strong> · ~4 phút đọc · <span style="color:#c83e37;">♥ ${Math.round(feat.reads * 0.042 + feat.score * 18)}</span></span>
-        </a>
-        <a class="write-btn" href="reader.html?id=${feat.id}">Đọc bài viết →</a>
-      </div>
-    </div>
-  `;
-
-  render();
+    render();
   });
   qInput.addEventListener('input', () => { q = qInput.value.trim(); render(); });
   sortBtn.addEventListener('click', e => {
@@ -957,27 +935,7 @@
     sortMenu.querySelectorAll('.sort-opt').forEach(o => o.classList.toggle('active', o === opt));
     sortWrap.classList.remove('open');
     sortBtn.setAttribute('aria-expanded', 'false');
-  // Render Featured Blog Post banner
-  const feat = BOOKS[10] || BOOKS[0];
-  document.getElementById('featCard').innerHTML = `
-    <a class="feat-cover" href="reader.html?id=${feat.id}" style="background:${feat.cover};">
-      <img src="${OurStory.getCoverSrc(feat)}" alt="${feat.title}" />
-    </a>
-    <div>
-      <span class="feat-kicker">✦ Bài viết nổi bật tuần này · ${feat.category}</span>
-      <a class="feat-title" href="reader.html?id=${feat.id}">${feat.title}</a>
-      <p class="feat-note">${feat.note}</p>
-      <div class="feat-foot">
-        <a class="feat-author" href="author.html?name=${encodeURIComponent(feat.author)}">
-          <span class="feat-av">${(feat.author.trim()[0] || 'T').toUpperCase()}</span>
-          <span><strong style="color:var(--ink);">${feat.author}</strong> · ~4 phút đọc · <span style="color:#c83e37;">♥ ${Math.round(feat.reads * 0.042 + feat.score * 18)}</span></span>
-        </a>
-        <a class="write-btn" href="reader.html?id=${feat.id}">Đọc bài viết →</a>
-      </div>
-    </div>
-  `;
-
-  render();
+    render();
   });
   document.addEventListener('click', e => {
     if (!e.target.closest('#sortWrap')) {
@@ -993,41 +951,22 @@
     const runSave = () => {
       const { added } = OurStory.toggleShelf(bookId);
       showToast(added ? 'Đã lưu vào tủ sách' : 'Đã gỡ khỏi tủ sách');
-    // Render Featured Blog Post banner
-  const feat = BOOKS[10] || BOOKS[0];
-  document.getElementById('featCard').innerHTML = `
-    <a class="feat-cover" href="reader.html?id=${feat.id}" style="background:${feat.cover};">
-      <img src="${OurStory.getCoverSrc(feat)}" alt="${feat.title}" />
-    </a>
-    <div>
-      <span class="feat-kicker">✦ Bài viết nổi bật tuần này · ${feat.category}</span>
-      <a class="feat-title" href="reader.html?id=${feat.id}">${feat.title}</a>
-      <p class="feat-note">${feat.note}</p>
-      <div class="feat-foot">
-        <a class="feat-author" href="author.html?name=${encodeURIComponent(feat.author)}">
-          <span class="feat-av">${(feat.author.trim()[0] || 'T').toUpperCase()}</span>
-          <span><strong style="color:var(--ink);">${feat.author}</strong> · ~4 phút đọc · <span style="color:#c83e37;">♥ ${Math.round(feat.reads * 0.042 + feat.score * 18)}</span></span>
-        </a>
-        <a class="write-btn" href="reader.html?id=${feat.id}">Đọc bài viết →</a>
-      </div>
-    </div>
-  `;
-
-  render();
+      render();
     };
     if (window.OurStoryAuth && !OurStoryAuth.getUser()) {
-      OurStoryAuth.openAuthModal(null, 'Đăng nhập để lưu tác phẩm vào Tủ sách của bạn.', runSave);
+      OurStoryAuth.openAuthModal(null, 'Đăng nhập để lưu bài viết vào Thư viện của bạn.', runSave);
       return;
     }
     runSave();
   });
 
-render();
+  render();
 })();
 </script>
 <script src="auth.js"></script>
 </body>
 </html>
+
 
 
 
