@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Studio Sáng Tác — Our Story</title>
+<title>Viết blog — OurStory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
@@ -15,7 +15,6 @@
     --mute: #86827a;
     --line: rgba(20, 20, 20, .1);
     --spring: cubic-bezier(.34, 1.56, .64, 1);
-    --out: cubic-bezier(.16, 1, .3, 1);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -28,21 +27,18 @@
   button, input, textarea, select { font-family: inherit; color: inherit; background: none; border: none; outline: none; }
   button { cursor: pointer; }
 
-  /* Topbar */
   .topbar {
     position: sticky; top: 0; z-index: 60;
     background: rgba(244, 241, 234, .92); backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line); padding: 12px 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .wordmark { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 20px; line-height: .88; letter-spacing: -.04em; margin-right: 4px; }
+  .top-left, .top-right { display: flex; align-items: center; gap: 10px; }
   .pill {
-    height: 34px; padding: 0 12px; border-radius: 999px;
+    height: 34px; padding: 0 13px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--card);
     font-size: 13px; font-weight: 500;
     display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-    transition: border-color .2s;
   }
   .pill:hover { border-color: rgba(20, 20, 20, .35); }
   .pill-dark {
@@ -52,150 +48,122 @@
     transition: transform .2s var(--spring);
   }
   .pill-dark:hover { transform: translateY(-1px); }
-
-  /* Stepper */
-  .stepper {
-    display: inline-flex; padding: 3px; border-radius: 999px;
-    background: rgba(20, 20, 20, .05); border: 1px solid var(--line);
-  }
-  .step-btn {
-    height: 28px; padding: 0 13px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 500; color: var(--mute);
-  }
-  .step-btn.active { background: var(--ink); color: #fff; }
   .save-status { font-size: 12px; color: var(--mute); }
 
-  /* Views */
-  .view { display: none; flex: 1; }
-  .view.active { display: block; animation: fadeIn .35s var(--out); }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  /* Single-page Blog Composer */
+  .composer {
+    max-width: 740px; width: 100%; margin: 0 auto;
+    padding: 36px 24px 90px; flex: 1;
+  }
 
-  /* STEP 1: Book Setup Card */
-  .setup-wrap {
-    max-width: 920px; margin: 36px auto 64px; padding: 0 24px;
+  /* Cover Preview (hidden until user uploads an image — Notion style!) */
+  .cover-drop {
+    position: relative; width: 100%; aspect-ratio: 16 / 7;
+    border-radius: 16px; border: 1px solid var(--line);
+    background: var(--card); overflow: hidden;
+    display: none; margin-bottom: 22px;
   }
-  .setup-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
-    padding: 32px; display: grid; grid-template-columns: 240px 1fr; gap: 36px;
-    box-shadow: 0 14px 36px rgba(30, 22, 12, .06);
+  .cover-drop.has-img { display: block; }
+  .cover-drop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover-rm {
+    position: absolute; top: 12px; right: 12px;
+    height: 30px; padding: 0 12px; border-radius: 999px;
+    background: rgba(20, 20, 20, .72); color: #fff; font-size: 12px; font-weight: 500;
+    backdrop-filter: blur(6px);
   }
-  .cover-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .cover-prev {
-    position: relative; width: 100%; max-width: 220px; aspect-ratio: 1 / 1.327;
-    border-radius: 4px 12px 12px 4px; overflow: hidden;
-    background: #1f4a3a; box-shadow: 0 18px 36px rgba(30, 22, 12, .22);
-  }
-  .cover-prev::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 3.5%; width: 2%;
-    background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(255,255,255,.2) 55%, rgba(0,0,0,.1));
-    z-index: 2; pointer-events: none;
-  }
-  .cover-prev img { width: 100%; height: 100%; object-fit: cover; display: none; }
-  .cover-prev.has-img img { display: block; }
-  .cp-typo {
-    position: absolute; inset: 0; z-index: 1; padding: 20px 16px 16px 22px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    background: linear-gradient(180deg, rgba(16,14,12,.4), rgba(16,14,12,0) 42%, rgba(16,14,12,.55));
-    color: #fbf8f1;
-  }
-  .cp-title { font-family: 'Lora', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 1.15; text-wrap: balance; }
-  .cp-author { font-size: 12px; opacity: .92; }
 
-  .swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
-  .swatch {
-    width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14);
+  /* Notion-style subtle top meta strip */
+  .meta-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-bottom: 20px;
   }
-  .swatch.active { border-color: var(--ink); transform: scale(1.12); }
-  .upload-btn {
-    font-size: 12.5px; font-weight: 500; padding: 7px 14px;
-    border-radius: 999px; border: 1px dashed rgba(20, 20, 20, .3); cursor: pointer;
+  .cat-chip {
+    height: 28px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card);
+    font-size: 12px; font-weight: 500; color: var(--mute);
+    transition: background .18s, color .18s, border-color .18s;
   }
-  .upload-btn:hover { background: rgba(20, 20, 20, .04); }
+  .cat-chip:hover { color: var(--ink); border-color: rgba(20, 20, 20, .3); }
+  .cat-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .add-cover-pill {
+    height: 28px; padding: 0 11px; border-radius: 999px;
+    border: 1px dashed rgba(20, 20, 20, .24); font-size: 12px; font-weight: 500; color: var(--mute);
+    display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  }
+  .add-cover-pill:hover { color: var(--ink); border-color: var(--ink); }
+  .tag-wrap {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 28px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card);
+    min-width: 150px; flex: 1; max-width: 240px;
+  }
+  .tag-wrap:focus-within { border-color: var(--ink); }
+  .tag-wrap span { font-size: 12px; font-weight: 600; color: var(--mute); }
+  .tag-in {
+    width: 100%; height: 100%; font-size: 12px; background: transparent;
+  }
+  .tag-in::placeholder { color: var(--mute); }
 
-  .form-col { display: flex; flex-direction: column; gap: 16px; }
-  .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field label { font-size: 12px; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
-  .f-in, .f-area, .f-sel {
-    width: 100%; padding: 10px 13px; border-radius: 12px;
-    border: 1px solid var(--line); background: var(--paper); font-size: 14px;
+  /* Title & Sapo */
+  .title-in {
+    width: 100%; font-family: 'Inter Tight', sans-serif; font-weight: 700;
+    font-size: clamp(30px, 4.2vw, 44px); letter-spacing: -.035em; line-height: 1.14;
+    margin-bottom: 12px;
   }
-  .f-in:focus, .f-area:focus, .f-sel:focus { border-color: var(--ink); background: #fff; }
-  .f-area { min-height: 76px; resize: vertical; line-height: 1.5; }
+  .title-in::placeholder { color: rgba(20, 20, 20, .24); }
+  .sapo-in {
+    width: 100%; font-family: 'Lora', Georgia, serif; font-style: italic;
+    font-size: 17px; line-height: 1.6; color: #545049;
+    resize: none; margin-bottom: 22px; min-height: 52px;
+  }
+  .sapo-in::placeholder { color: rgba(20, 20, 20, .3); }
 
-  .aff-box {
-    padding: 14px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line);
-    display: flex; flex-direction: column; gap: 8px;
+  /* Formatting Toolbar */
+  .toolbar {
+    position: sticky; top: 61px; z-index: 40;
+    background: rgba(244, 241, 234, .95); backdrop-filter: blur(10px);
+    padding: 10px 0; margin-bottom: 20px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
-  .aff-item {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 7px 11px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); font-size: 12.5px;
-  }
-  .setup-foot { display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; }
-
-  /* STEP 2: Distraction-Free Centered Editor */
-  .editor-wrap {
-    max-width: 740px; margin: 0 auto; padding: 40px 24px 100px;
-  }
-  .editor-bar {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    padding-bottom: 18px; margin-bottom: 28px; border-bottom: 1px solid var(--line);
-  }
-  .fmt-group { display: flex; align-items: center; gap: 6px; }
+  .fmt-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .fmt-btn {
-    height: 30px; padding: 0 10px; border-radius: 8px;
+    height: 30px; min-width: 30px; padding: 0 9px; border-radius: 8px;
     border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 500;
   }
   .fmt-btn:hover { border-color: rgba(20, 20, 20, .35); }
-  .ch-title-in {
-    font-family: 'Inter Tight', sans-serif; font-weight: 600;
-    font-size: clamp(28px, 3.8vw, 40px); letter-spacing: -.03em; line-height: 1.15;
-    width: 100%; margin-bottom: 22px;
-  }
-  .ch-title-in::placeholder { color: rgba(20, 20, 20, .24); }
-  .ch-body-in {
-    width: 100%; min-height: 58vh;
+  .fmt-sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
+
+  /* Rich Text Body */
+  .body-ed {
+    position: relative;
+    width: 100%; min-height: 46vh;
     font-family: 'Lora', Georgia, serif; font-size: 18.5px; line-height: 1.9;
     color: var(--ink); outline: none;
   }
-  .ch-body-in:empty::before {
+  .body-ed.is-empty::before {
     content: attr(data-placeholder);
-    color: rgba(20, 20, 20, .28);
-    font-style: italic;
-    pointer-events: none;
+    position: absolute; left: 0; top: 0;
+    color: rgba(20, 20, 20, .36); font-style: italic; pointer-events: none;
   }
-  .ch-body-in p, .ch-body-in div { margin-bottom: .9em; }
-  .ch-body-in blockquote {
-    border-left: 3px solid rgba(20, 20, 20, .22);
-    padding-left: 16px; margin: 1.1em 0;
-    font-style: italic; color: #46433e;
-  }
-  .fmt-sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
+  .body-ed p, .body-ed div { margin-bottom: .95em; }
+  .body-ed h2 { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 1.35em; margin: 1.6em 0 .6em; letter-spacing: -.02em; }
+  .body-ed blockquote { border-left: 3px solid rgba(20, 20, 20, .22); padding-left: 16px; margin: 1.1em 0; font-style: italic; color: #46433e; }
 
-  /* Chapters Slide-out Drawer */
-  .ch-bg {
-    position: fixed; inset: 0; z-index: 90; background: rgba(20, 20, 20, .35);
-    backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .22s;
+  /* Affiliate Section at bottom of post */
+  .aff-sec {
+    margin-top: 44px; padding: 20px; border-radius: 18px;
+    background: var(--card); border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .ch-bg.open { opacity: 1; pointer-events: auto; }
-  .ch-drawer {
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 95;
-    width: min(320px, 86vw); background: var(--card); border-right: 1px solid var(--line);
-    box-shadow: 16px 0 42px rgba(0, 0, 0, .14);
-    transform: translateX(-100%); transition: transform .3s var(--out);
-    display: flex; flex-direction: column; padding: 18px;
+  .aff-in {
+    flex: 1; height: 38px; padding: 0 13px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--paper); font-size: 13.5px;
   }
-  .ch-drawer.open { transform: translateX(0); }
-  .ch-dhead { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
-  .ch-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-  .ch-row {
+  .aff-item {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--paper); font-size: 13.5px; cursor: pointer;
+    padding: 8px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 13px;
   }
-  .ch-row.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .ch-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .toast {
     position: fixed; left: 50%; bottom: 24px; z-index: 200;
@@ -205,12 +173,10 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (max-width: 780px) {
+  @media (max-width: 640px) {
     .topbar { padding: 10px 14px; }
-    .setup-card { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
-    .form-row2 { grid-template-columns: 1fr; }
     .save-status { display: none; }
-    .editor-wrap { padding: 24px 16px 70px; }
+    .composer { padding: 22px 16px 70px; }
   }
 </style>
 </head>
@@ -219,139 +185,91 @@
     <div class="top-left">
       <a href="index.html" class="wordmark"><img src="logo.png" alt="OurStory" style="height:48px;width:auto;display:block;margin:-6px 0;mix-blend-mode:multiply;" /></a>
       <a href="profile.html" class="pill">← Cá nhân</a>
-      <div class="stepper" role="tablist">
-        <button type="button" class="step-btn active" id="stInfoBtn" data-step="setup">1. Thông tin</button>
-        <button type="button" class="step-btn" id="stWriteBtn" data-step="editor">2. Viết bài</button>
-      </div>
     </div>
     <div class="top-right">
       <span class="save-status" id="saveStatus"></span>
       <button type="button" class="pill" id="draftBtn">Lưu nháp</button>
-      <button type="button" class="pill-dark" id="pubBtn">Xuất bản →</button>
+      <button type="button" class="pill-dark" id="pubBtn">Đăng bài →</button>
     </div>
   </header>
 
-  <!-- STEP 1: Book Info & Cover & Affiliate -->
-  <section class="view active" id="viewSetup">
-    <div class="setup-wrap">
-      <div class="setup-card">
-        <div class="cover-col">
-          <div class="cover-prev" id="coverPrev">
-            <img id="coverImg" alt="" />
-            <div class="cp-typo">
-              <div class="cp-title" id="cpTitle">Tiêu đề bài viết</div>
-              <div class="cp-author" id="cpAuthor">Tác giả</div>
-            </div>
-          </div>
-          <div class="swatches" id="swatches"></div>
-          <label class="upload-btn">
-            <span>+ Tải ảnh bìa từ máy</span>
-            <input type="file" id="coverFile" accept="image/*" hidden />
-          </label>
-        </div>
+  <main class="composer">
+    <!-- Cover Preview (only appears when an image is uploaded) -->
+    <div class="cover-drop" id="coverDrop">
+      <img id="coverImg" alt="" />
+      <button type="button" class="cover-rm" id="coverRm">× Gỡ ảnh bìa</button>
+    </div>
 
-        <div class="form-col">
-          <div class="field">
-            <label for="inTitle">Tiêu đề bài viết</label>
-            <input class="f-in" id="inTitle" type="text" placeholder="Ví dụ: Mùa Thu Trên Phố Nhỏ" />
-          </div>
-          <div class="form-row2">
-            <div class="field">
-              <label for="inAuthor">Bút danh</label>
-              <input class="f-in" id="inAuthor" type="text" placeholder="Tên tác giả" />
-            </div>
-            <div class="field">
-              <label for="inCat">Chủ đề</label>
-              <select class="f-sel" id="inCat">
-                <option value="Đời sống">Đời sống</option>
-                <option value="Góc nhìn">Góc nhìn</option>
-                <option value="Cảm hứng">Cảm hứng</option>
-                <option value="Tản văn">Tản văn</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="inNote">Lời giới thiệu ngắn (2 dòng)</label>
-            <textarea class="f-area" id="inNote" placeholder="Một vài dòng mở đầu thu hút độc giả..."></textarea>
-          </div>
-          <div class="field">
-            <label for="inTags">Thẻ tag (cách nhau bằng dấu phẩy)</label>
-            <input class="f-in" id="inTags" type="text" placeholder="Đời thường, Ký ức, Chậm rãi" />
-          </div>
+    <!-- Clean Inline Meta Strip -->
+    <div class="meta-strip">
+      <label class="add-cover-pill">
+        <span>+ Ảnh bìa</span>
+        <input type="file" id="coverFile" accept="image/*" hidden />
+      </label>
+      <button type="button" class="cat-chip" data-cat="Đời sống">Đời sống</button>
+      <button type="button" class="cat-chip active" data-cat="Tản văn">Tản văn</button>
+      <button type="button" class="cat-chip" data-cat="Góc nhìn">Góc nhìn</button>
+      <button type="button" class="cat-chip" data-cat="Cảm hứng">Cảm hứng</button>
+      <div class="tag-wrap"><span>#</span><input class="tag-in" id="inTags" type="text" placeholder="Thêm thẻ tag..." /></div>
+    </div>
 
-          <div class="aff-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <label for="inAffUrl" style="font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);">Link Affiliate HomiMart (tùy chọn)</label>
-              <button type="button" id="affGuideBtn" style="font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:2px;">Hướng dẫn lấy link?</button>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <input class="f-in" id="inAffUrl" type="url" placeholder="Dán link https://homimart.vn/..." style="background:var(--card);flex:1;" />
-              <button type="button" id="addAffBtn" class="pill-dark" style="height:40px;border-radius:12px;padding:0 14px;">+ Thêm</button>
-            </div>
-            <div style="font-size:12px;color:var(--mute);">Có thể gắn nhiều sản phẩm — mỗi chương tự xoay vòng 1 sản phẩm kèm ghi chú ủng hộ tác giả.</div>
-            <div id="affList" style="display:flex;flex-direction:column;gap:6px;"></div>
-          </div>
+    <!-- Title & Sapo -->
+    <input class="title-in" id="inTitle" type="text" placeholder="Tiêu đề bài viết..." />
+    <textarea class="sapo-in" id="inNote" rows="2" placeholder="Viết 1–2 câu mở đầu giới thiệu ngắn về bài blog (tùy chọn)..."></textarea>
 
-          <div class="setup-foot">
-            <button type="button" class="pill-dark" id="goWriteBtn" style="height:44px;padding:0 24px;font-size:14px;">Tiếp tục viết bài →</button>
-          </div>
-        </div>
+    <!-- Sticky Literary Formatting Toolbar -->
+    <div class="toolbar">
+      <div class="fmt-group">
+        <button type="button" class="fmt-btn" id="btnH2" title="Tiêu đề mục nhỏ (H2)"><b>H2</b></button>
+        <button type="button" class="fmt-btn" data-cmd="bold" title="In đậm"><b>B</b></button>
+        <button type="button" class="fmt-btn" data-cmd="italic" title="In nghiêng"><i>I</i></button>
+        <button type="button" class="fmt-btn" data-cmd="underline" title="Gạch chân"><u>U</u></button>
+        <span class="fmt-sep"></span>
+        <button type="button" class="fmt-btn" data-cmd="justifyLeft" title="Căn trái">≡</button>
+        <button type="button" class="fmt-btn" data-cmd="justifyCenter" title="Căn giữa">≣</button>
+        <button type="button" class="fmt-btn" data-cmd="justifyFull" title="Căn đều">▤</button>
+        <span class="fmt-sep"></span>
+        <button type="button" class="fmt-btn" id="btnQuote" title="Trích dẫn">“ ”</button>
+        <button type="button" class="fmt-btn" id="btnScene" title="Dấu phân cảnh">* * *</button>
+      </div>
+      <div class="fmt-group">
+        <label class="fmt-btn" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;" title="Nhập từ file Word (.docx) hoặc .txt">
+          <span>↑ Nhập Word</span>
+          <input type="file" id="importFile" accept=".docx,.txt,.md" hidden />
+        </label>
+        <span style="font-size:12px;color:var(--mute);margin-left:4px;" id="wordStat">0 từ · ~1 phút đọc</span>
       </div>
     </div>
-  </section>
 
-  <!-- STEP 2: Distraction-Free Literary Editor -->
-  <section class="view" id="viewEditor">
-    <div class="editor-wrap">
-      <div class="editor-bar">
-        <div class="fmt-group">
-          <button type="button" class="fmt-btn" id="btnH2" title="Tiêu đề mục nhỏ (H2)"><b>H2</b></button>
-          <button type="button" class="fmt-btn" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
-          <button type="button" class="fmt-btn" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
-          <button type="button" class="fmt-btn" data-cmd="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
-          <span class="fmt-sep"></span>
-          <button type="button" class="fmt-btn" data-cmd="justifyLeft" title="Căn trái">≡</button>
-          <button type="button" class="fmt-btn" data-cmd="justifyCenter" title="Căn giữa">≣</button>
-          <button type="button" class="fmt-btn" data-cmd="justifyFull" title="Căn đều hai bên">▤</button>
-          <span class="fmt-sep"></span>
-          <button type="button" class="fmt-btn" id="btnQuote" title="Trích dẫn">“ ”</button>
-          <button type="button" class="fmt-btn" id="btnScene" title="Chèn dấu phân cảnh">* * *</button>
-        </div>
-        <div class="fmt-group">
-          <label class="pill" style="cursor:pointer;height:30px;font-size:12px;" title="Nhập từ file Word (.docx) hoặc .txt">
-            <span>↑ Nhập Word / .txt</span>
-            <input type="file" id="importFile" accept=".docx,.txt,.md" hidden />
-          </label>
-          <span style="font-size:12px;color:var(--mute);margin-left:4px;" id="wordStat">0 từ · ~1 phút đọc</span>
-        </div>
+    <!-- Blog Body -->
+    <div class="body-ed" id="bodyEd" contenteditable="true" data-placeholder="Bắt đầu viết bài blog của bạn tại đây…"></div>
+
+    <!-- HomiMart Affiliate Links -->
+    <section class="aff-sec">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong style="font-family:'Inter Tight',sans-serif;font-size:15px;">Gắn sản phẩm Affiliate HomiMart (tùy chọn)</strong>
+        <button type="button" id="affGuideBtn" style="font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:2px;">Hướng dẫn lấy link?</button>
       </div>
+      <div style="display:flex;gap:8px;">
+        <input class="aff-in" id="inAffUrl" type="url" placeholder="Dán link https://homimart.vn/..." />
+        <button type="button" id="addAffBtn" class="pill-dark" style="height:38px;border-radius:10px;padding:0 14px;">+ Thêm</button>
+      </div>
+      <div style="font-size:12px;color:var(--mute);">Hiển thị cuối bài viết kèm ghi chú ủng hộ trực tiếp tác giả.</div>
+      <div id="affList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </section>
+  </main>
 
-      <input class="ch-title-in" id="chTitleIn" type="text" placeholder="Tiêu đề bài blog của bạn..." />
-      <div class="ch-body-in" id="chBodyIn" contenteditable="true" data-placeholder="Viết bài blog của bạn tại đây… (Bấm H2 để tạo tiêu đề mục nhỏ, B/I/U để nhấn mạnh, hoặc nhập trực tiếp từ file Word)"></div>
-    </div>
-  </section>
-
-  <!-- Chapters Drawer -->
-  <div class="ch-bg" id="chBg"></div>
-  <aside class="ch-drawer" id="chDrawer">
-    <div class="ch-dhead">
-      <strong style="font-family:'Inter Tight',sans-serif;font-size:17px;">Các phần bài viết</strong>
-      <button type="button" id="addChBtn" class="pill-dark" style="height:30px;padding:0 12px;font-size:12px;">+ Thêm phần</button>
-    </div>
-    <div class="ch-list" id="chList"></div>
-  </aside>
-
-  <!-- Affiliate Guide Modal -->
+  <!-- Guide Modal -->
   <div id="guideModal" style="position:fixed;inset:0;z-index:220;background:rgba(20,20,20,.48);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;">
     <div style="width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.22);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="font-family:'Inter Tight',sans-serif;font-size:20px;letter-spacing:-.02em;">Cách lấy link Affiliate HomiMart</h3>
+        <h3 style="font-family:'Inter Tight',sans-serif;font-size:20px;">Cách lấy link Affiliate HomiMart</h3>
         <button type="button" id="guideClose" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:16px;">×</button>
       </div>
       <ol style="padding-left:18px;font-size:13.5px;line-height:1.65;color:#3a3834;display:flex;flex-direction:column;gap:8px;">
         <li>Tạo tài khoản trên <strong>HomiMart</strong> (hoặc đăng nhập nếu đã có).</li>
         <li>Đăng ký trở thành <strong>Đối tác tiếp thị (Affiliate)</strong> của HomiMart.</li>
-        <li>Tìm sản phẩm muốn gắn, sao chép link tiếp thị rồi dán vào ô <em>Link Affiliate HomiMart</em> trên Our Story và bấm <strong>Xuất bản</strong>.</li>
+        <li>Tìm sản phẩm muốn gắn, sao chép link tiếp thị rồi dán vào ô <em>Affiliate HomiMart</em> và bấm <strong>Đăng bài</strong>.</li>
       </ol>
       <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:8px;">
         <button type="button" id="guideOk" class="pill">Đã hiểu</button>
@@ -370,17 +288,6 @@
 <script src="data.js"></script>
 <script>
 (() => {
-  const PALETTES = [
-    { cover: '#1f4a3a', spine: '#163629', endpaper: '#efe6d4' },
-    { cover: '#d96b38', spine: '#b04f22', endpaper: '#1a1816' },
-    { cover: '#1e3f73', spine: '#142c52', endpaper: '#f4f1ea' },
-    { cover: '#c84b31', spine: '#9c3520', endpaper: '#181614' },
-    { cover: '#d95b7a', spine: '#ad3f5b', endpaper: '#f7e396' },
-    { cover: '#1a1a1c', spine: '#0a0a0c', endpaper: '#e8d595' },
-    { cover: '#e8c547', spine: '#c4a22d', endpaper: '#1a1a1a' },
-    { cover: '#c9bede', spine: '#a394c4', endpaper: '#f2d06b' }
-  ];
-
   const profile = JSON.parse(localStorage.getItem('ourstory_profile') || 'null');
   const params = new URLSearchParams(location.search);
   const editId = params.get('edit');
@@ -388,14 +295,13 @@
   let state = {
     id: null,
     title: '',
-    author: profile ? profile.name : 'Tác giả Our Story',
+    author: profile ? profile.name : 'Tác giả OurStory',
     category: 'Tản văn',
     note: '',
-    tags: 'Sáng tác mới',
-    paletteIdx: 0,
+    tags: '',
     coverDataUrl: '',
     affiliateUrls: [],
-    chapters: [{ title: 'Chương 1: Mở đầu', text: '' }]
+    chapters: [{ title: '', text: '' }]
   };
 
   if (editId) {
@@ -408,159 +314,61 @@
         category: existing.category,
         note: existing.note,
         tags: (existing.tags || []).join(', '),
-        paletteIdx: Math.max(0, PALETTES.findIndex(p => p.cover === existing.cover)),
         coverDataUrl: existing.coverDataUrl || '',
-        affiliateUrls: Array.isArray(existing.affiliateUrls) ? existing.affiliateUrls.slice() : (existing.affiliateUrl ? [existing.affiliateUrl] : []),
-        chapters: existing.chapters.map(c => ({ title: c.title, text: c.body.join('\n\n') }))
+        affiliateUrls: Array.isArray(existing.affiliateUrls) ? existing.affiliateUrls.slice() : [],
+        chapters: [{ title: existing.title, text: existing.chapters[0]?.html || (existing.chapters[0]?.body || []).join('\n\n') }]
       };
     }
+    document.getElementById('pubBtn').textContent = 'Cập nhật →';
+    document.getElementById('draftBtn').style.display = 'none';
   } else {
     const draft = OurStory.getDraft();
     if (draft) state = Object.assign(state, draft);
   }
   if (!Array.isArray(state.affiliateUrls)) state.affiliateUrls = [];
+  if (!state.chapters || !state.chapters.length) state.chapters = [{ title: '', text: '' }];
 
-  let activeCh = 0;
+  const inTitle = document.getElementById('inTitle');
+  const inNote = document.getElementById('inNote');
+  const inTags = document.getElementById('inTags');
+  const bodyEd = document.getElementById('bodyEd');
+  const coverDrop = document.getElementById('coverDrop');
+  const coverImg = document.getElementById('coverImg');
+  const inAffUrl = document.getElementById('inAffUrl');
+  const affList = document.getElementById('affList');
+  const saveStatus = document.getElementById('saveStatus');
+  const toastEl = document.getElementById('toast');
 
-  // Step switching
-  function setStep(step) {
-    document.getElementById('viewSetup').classList.toggle('active', step === 'setup');
-    document.getElementById('viewEditor').classList.toggle('active', step === 'editor');
-    document.getElementById('stInfoBtn').classList.toggle('active', step === 'setup');
-    document.getElementById('stWriteBtn').classList.toggle('active', step === 'editor');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function syncCatChips() {
+    document.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('active', b.dataset.cat === state.category));
   }
-  document.getElementById('stInfoBtn').addEventListener('click', () => setStep('setup'));
-  document.getElementById('stWriteBtn').addEventListener('click', () => setStep('editor'));
-  document.getElementById('goWriteBtn').addEventListener('click', () => {
-    if (inAffUrl.value.trim()) addAffUrl();
-    setStep('editor');
-    chBodyIn.focus();
+  document.querySelectorAll('.cat-chip').forEach(b => b.addEventListener('click', () => {
+    state.category = b.dataset.cat;
+    syncCatChips();
+    scheduleAutoSave();
+  }));
+  document.getElementById('coverRm').addEventListener('click', () => {
+    state.coverDataUrl = '';
+    coverDrop.classList.remove('has-img');
+    scheduleAutoSave();
   });
 
-  if (editId) {
-    document.getElementById('pubBtn').textContent = 'Cập nhật →';
-    document.getElementById('draftBtn').style.display = 'none';
-    setStep('editor');
-  }
-
-  // Toast & Auto-save
-  const toastEl = document.getElementById('toast');
-  const saveStatus = document.getElementById('saveStatus');
-  let toastT, autoSaveT;
+  let toastT, autoT;
   function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastT);
-    toastT = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2300);
   }
   function scheduleAutoSave() {
     if (editId) return;
-    clearTimeout(autoSaveT);
-    autoSaveT = setTimeout(() => {
+    clearTimeout(autoT);
+    autoT = setTimeout(() => {
       OurStory.saveDraft(state);
       const d = new Date();
       saveStatus.textContent = `Đã tự lưu ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }, 1000);
   }
-
-  // Cover & Swatches
-  const coverPrev = document.getElementById('coverPrev');
-  const coverImg = document.getElementById('coverImg');
-  const cpTitle = document.getElementById('cpTitle');
-  const cpAuthor = document.getElementById('cpAuthor');
-  const swatchesEl = document.getElementById('swatches');
-
-  function renderSwatches() {
-    swatchesEl.innerHTML = PALETTES.map((p, i) => `
-      <button type="button" class="swatch ${i === state.paletteIdx ? 'active' : ''}" data-i="${i}" style="background:${p.cover}"></button>
-    `).join('');
-  }
-  swatchesEl.addEventListener('click', e => {
-    const s = e.target.closest('.swatch'); if (!s) return;
-    state.paletteIdx = Number(s.dataset.i); state.coverDataUrl = '';
-    renderSwatches(); syncPreview(); scheduleAutoSave();
-  });
-  document.getElementById('coverFile').addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = () => { state.coverDataUrl = r.result; syncPreview(); scheduleAutoSave(); };
-    r.readAsDataURL(f);
-  });
-  function syncPreview() {
-    const pal = PALETTES[state.paletteIdx] || PALETTES[0];
-    coverPrev.style.background = pal.cover;
-    if (state.coverDataUrl) { coverImg.src = state.coverDataUrl; coverPrev.classList.add('has-img'); }
-    else coverPrev.classList.remove('has-img');
-    cpTitle.textContent = state.title || 'Tiêu đề bài viết';
-    cpAuthor.textContent = state.author || 'Tác giả';
-  }
-
-  // Form bindings
-  const inTitle = document.getElementById('inTitle');
-  const inAuthor = document.getElementById('inAuthor');
-  const inCat = document.getElementById('inCat');
-  const inNote = document.getElementById('inNote');
-  const inTags = document.getElementById('inTags');
-  const inAffUrl = document.getElementById('inAffUrl');
-  const affListEl = document.getElementById('affList');
-
-  inTitle.value = state.title;
-  inAuthor.value = state.author;
-  inCat.value = state.category;
-  inNote.value = state.note;
-  inTags.value = state.tags;
-
-  inTitle.addEventListener('input', () => { state.title = inTitle.value; syncPreview(); scheduleAutoSave(); });
-  inAuthor.addEventListener('input', () => { state.author = inAuthor.value; syncPreview(); scheduleAutoSave(); });
-  inCat.addEventListener('change', () => { state.category = inCat.value; scheduleAutoSave(); });
-  inNote.addEventListener('input', () => { state.note = inNote.value; scheduleAutoSave(); });
-  inTags.addEventListener('input', () => { state.tags = inTags.value; scheduleAutoSave(); });
-
-  function parseProductFromUrl(url) {
-    try {
-      const u = new URL(url);
-      const seg = u.pathname.split('/').filter(Boolean).pop() || '';
-      const clean = seg.replace(/\.(html|htm)$/i, '').replace(/[-_]+/g, ' ').trim();
-      return clean ? clean.replace(/\b\w/g, c => c.toUpperCase()) : 'Sản phẩm từ HomiMart';
-    } catch { return 'Sản phẩm từ HomiMart'; }
-  }
-  function renderAffList() {
-    affListEl.innerHTML = state.affiliateUrls.map((url, i) => `
-      <div class="aff-item">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">✦ ${parseProductFromUrl(url)}</span>
-        <button type="button" data-del-aff="${i}" style="font-size:15px;opacity:.6;">×</button>
-      </div>
-    `).join('');
-  }
-  function addAffUrl() {
-    const val = inAffUrl.value.trim(); if (!val) return;
-    if (!/^https?:\/\//i.test(val)) { showToast('Vui lòng dán link bắt đầu bằng https://'); return; }
-    state.affiliateUrls.push(val); inAffUrl.value = '';
-    renderAffList(); scheduleAutoSave();
-  }
-  document.getElementById('addAffBtn').addEventListener('click', addAffUrl);
-  inAffUrl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addAffUrl(); } });
-  affListEl.addEventListener('click', e => {
-    const d = e.target.closest('[data-del-aff]'); if (!d) return;
-    state.affiliateUrls.splice(Number(d.dataset.delAff), 1); renderAffList(); scheduleAutoSave();
-  });
-
-  // Guide modal
-  const guideModal = document.getElementById('guideModal');
-  document.getElementById('affGuideBtn').addEventListener('click', () => { guideModal.style.display = 'flex'; });
-  document.getElementById('guideClose').addEventListener('click', () => { guideModal.style.display = 'none'; });
-  document.getElementById('guideOk').addEventListener('click', () => { guideModal.style.display = 'none'; });
-  guideModal.addEventListener('click', e => { if (e.target === guideModal) guideModal.style.display = 'none'; });
-
-  // Editor (single continuous blog post)
-  const chTitleIn = document.getElementById('chTitleIn');
-  const chBodyIn = document.getElementById('chBodyIn');
-
   function stripHtml(html) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html || '';
-    return (tmp.textContent || '').trim();
+    const d = document.createElement('div'); d.innerHTML = html || ''; return (d.textContent || '').trim();
   }
   function textToHtml(txt) {
     if (!txt) return '';
@@ -568,148 +376,130 @@
     return txt.split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p>${p.replace(/</g, '&lt;')}</p>`).join('');
   }
   function updateWordStat() {
-    const plain = stripHtml(state.chapters[0].text);
+    const plain = stripHtml(bodyEd.innerHTML);
+    bodyEd.classList.toggle('is-empty', !plain);
     const words = plain ? plain.split(/\s+/).length : 0;
-    const mins = Math.max(1, Math.round(words / 220));
-    document.getElementById('wordStat').textContent = `${words.toLocaleString('vi-VN')} từ · ~${mins} phút đọc`;
+    document.getElementById('wordStat').textContent = `${words.toLocaleString('vi-VN')} từ · ~${Math.max(1, Math.round(words / 220))} phút đọc`;
   }
-  function renderChapters() {
-    chTitleIn.value = state.title || state.chapters[0].title || '';
-    chBodyIn.innerHTML = textToHtml(state.chapters[0].text);
-    updateWordStat();
-  }
-  document.getElementById('btnH2').addEventListener('click', () => {
-    chBodyIn.focus();
-    document.execCommand('formatBlock', false, 'h2');
-    state.chapters[0].text = chBodyIn.innerHTML;
-    scheduleAutoSave();
-  });
-  document.querySelectorAll('[data-cmd]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      chBodyIn.focus();
-      document.execCommand(btn.dataset.cmd, false, null);
-      state.chapters[0].text = chBodyIn.innerHTML;
-      scheduleAutoSave();
-    });
-  });
-  document.getElementById('btnQuote').addEventListener('click', () => {
-    chBodyIn.focus();
-    document.execCommand('formatBlock', false, 'blockquote');
-    state.chapters[0].text = chBodyIn.innerHTML;
-    scheduleAutoSave();
-  });
-  document.getElementById('btnScene').addEventListener('click', () => {
-    chBodyIn.focus();
-    document.execCommand('insertHTML', false, '<p style="text-align:center;letter-spacing:.35em;margin:1.2em 0;">* * *</p><p><br></p>');
-    state.chapters[0].text = chBodyIn.innerHTML;
-    updateWordStat(); scheduleAutoSave();
-  });
-  chTitleIn.addEventListener('input', () => {
-    state.title = chTitleIn.value;
-    state.chapters[0].title = chTitleIn.value;
-    inTitle.value = chTitleIn.value;
-    syncPreview();
-    scheduleAutoSave();
-  });
-  chBodyIn.addEventListener('input', () => { state.chapters[0].text = chBodyIn.innerHTML; updateWordStat(); scheduleAutoSave(); });
 
-  // Import .docx / .txt
-  function importPlainText(rawText, fileName) {
-    const clean = rawText.replace(/\r\n/g, '\n').trim();
-    if (!clean) { showToast('File trống, không có nội dung'); return; }
-    const lines = clean.split('\n');
-    const chRegex = /^(chương|phần|hồi|tập|bài)\s+\d+.*$/i;
-    const found = []; let cur = null;
-    for (const line of lines) {
-      const t = line.trim();
-      if (chRegex.test(t)) { if (cur) found.push(cur); cur = { title: t, text: '' }; }
-      else if (cur) cur.text += (cur.text ? '\n' : '') + line;
-    }
-    if (cur) found.push(cur);
-    if (!state.title.trim()) { state.title = fileName.replace(/\.(docx|txt|md)$/i, '').trim(); inTitle.value = state.title; syncPreview(); }
-    if (found.length) {
-      state.chapters = found.map(c => ({ title: c.title, text: c.text.trim() }));
-      activeCh = 0;
-      showToast(`Đã nhập ${found.length} chương từ "${fileName}"!`);
-    } else {
-      state.chapters[activeCh].text = clean;
-      showToast(`Đã nhập nội dung từ "${fileName}"!`);
-    }
-    renderChapters(); scheduleAutoSave();
-  }
+  // Init values
+  inTitle.value = state.title || '';
+  inNote.value = state.note || '';
+  syncCatChips();
+  inTags.value = state.tags || '';
+  bodyEd.innerHTML = textToHtml(state.chapters[0].text);
+  if (state.coverDataUrl) { coverImg.src = state.coverDataUrl; coverDrop.classList.add('has-img'); }
+  updateWordStat();
+
+  document.getElementById('coverFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { state.coverDataUrl = r.result; coverImg.src = r.result; coverDrop.classList.add('has-img'); scheduleAutoSave(); };
+    r.readAsDataURL(f);
+  });
+
+  inTitle.addEventListener('input', () => { state.title = inTitle.value; state.chapters[0].title = inTitle.value; scheduleAutoSave(); });
+  inNote.addEventListener('input', () => { state.note = inNote.value; scheduleAutoSave(); });
+  inTags.addEventListener('input', () => { state.tags = inTags.value; scheduleAutoSave(); });
+  bodyEd.addEventListener('input', () => { state.chapters[0].text = bodyEd.innerHTML; updateWordStat(); scheduleAutoSave(); });
+
+  // Formatting
+  document.getElementById('btnH2').addEventListener('click', () => { bodyEd.focus(); document.execCommand('formatBlock', false, 'h2'); state.chapters[0].text = bodyEd.innerHTML; scheduleAutoSave(); });
+  document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => { bodyEd.focus(); document.execCommand(b.dataset.cmd, false, null); state.chapters[0].text = bodyEd.innerHTML; scheduleAutoSave(); }));
+  document.getElementById('btnQuote').addEventListener('click', () => { bodyEd.focus(); document.execCommand('formatBlock', false, 'blockquote'); state.chapters[0].text = bodyEd.innerHTML; scheduleAutoSave(); });
+  document.getElementById('btnScene').addEventListener('click', () => { bodyEd.focus(); document.execCommand('insertHTML', false, '<p style="text-align:center;letter-spacing:.35em;margin:1.2em 0;">* * *</p><p><br></p>'); state.chapters[0].text = bodyEd.innerHTML; scheduleAutoSave(); });
+
+  // Word import
   document.getElementById('importFile').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return; e.target.value = '';
-    const ext = f.name.split('.').pop().toLowerCase();
     try {
-      if (ext === 'docx') {
-        const res = await window.mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() });
-        importPlainText(res.value, f.name);
-      } else {
-        importPlainText(await f.text(), f.name);
-      }
+      const text = f.name.toLowerCase().endsWith('.docx')
+        ? (await window.mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value
+        : await f.text();
+      if (!inTitle.value.trim()) { state.title = f.name.replace(/\.(docx|txt|md)$/i, '').trim(); inTitle.value = state.title; }
+      state.chapters[0].text = textToHtml(text);
+      bodyEd.innerHTML = state.chapters[0].text;
+      updateWordStat(); scheduleAutoSave();
+      showToast(`Đã nhập nội dung từ "${f.name}"!`);
     } catch { showToast('Không đọc được file này, hãy thử .docx hoặc .txt'); }
   });
 
+  // Affiliate
+  function parseName(url) {
+    try {
+      const seg = new URL(url).pathname.split('/').filter(Boolean).pop() || '';
+      const clean = seg.replace(/\.(html|htm)$/i, '').replace(/[-_]+/g, ' ').trim();
+      return clean ? clean.replace(/\b\w/g, c => c.toUpperCase()) : 'Sản phẩm từ HomiMart';
+    } catch { return 'Sản phẩm từ HomiMart'; }
+  }
+  function renderAff() {
+    affList.innerHTML = state.affiliateUrls.map((u, i) => `
+      <div class="aff-item">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">✦ ${parseName(u)}</span>
+        <button type="button" data-del-aff="${i}" style="font-size:15px;opacity:.6;">×</button>
+      </div>
+    `).join('');
+  }
+  renderAff();
+  function addAff() {
+    const v = inAffUrl.value.trim(); if (!v) return;
+    if (!/^https?:\/\//i.test(v)) { showToast('Link cần bắt đầu bằng https://'); return; }
+    state.affiliateUrls.push(v); inAffUrl.value = ''; renderAff(); scheduleAutoSave();
+  }
+  document.getElementById('addAffBtn').addEventListener('click', addAff);
+  inAffUrl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addAff(); } });
+  affList.addEventListener('click', e => {
+    const d = e.target.closest('[data-del-aff]'); if (!d) return;
+    state.affiliateUrls.splice(Number(d.dataset.delAff), 1); renderAff(); scheduleAutoSave();
+  });
+
+  const guideModal = document.getElementById('guideModal');
+  document.getElementById('affGuideBtn').addEventListener('click', () => { guideModal.style.display = 'flex'; });
+  document.getElementById('guideClose').addEventListener('click', () => { guideModal.style.display = 'none'; });
+  document.getElementById('guideOk').addEventListener('click', () => { guideModal.style.display = 'none'; });
+  guideModal.addEventListener('click', e => { if (e.target === guideModal) guideModal.style.display = 'none'; });
+
   // Draft & Publish
   document.getElementById('draftBtn').addEventListener('click', () => {
-    if (inAffUrl.value.trim()) addAffUrl();
+    if (inAffUrl.value.trim()) addAff();
     OurStory.saveDraft(state);
     showToast('Đã lưu bản nháp vào Trang cá nhân!');
   });
   document.getElementById('pubBtn').addEventListener('click', () => {
-    if (inAffUrl.value.trim()) addAffUrl();
-    const title = state.title.trim();
-    if (!title) { setStep('setup'); showToast('Vui lòng nhập tên tác phẩm'); inTitle.focus(); return; }
-    const validChapters = state.chapters
-      .map((c, i) => ({
-        title: c.title.trim() || `Chương ${i + 1}`,
-        html: textToHtml(c.text),
-        body: [stripHtml(c.text)].filter(Boolean)
-      }))
-      .filter(c => c.body.length > 0);
-    if (!validChapters.length) { setStep('editor'); showToast('Hãy viết ít nhất một đoạn nội dung'); chBodyIn.focus(); return; }
+    if (inAffUrl.value.trim()) addAff();
+    const title = inTitle.value.trim();
+    if (!title) { showToast('Vui lòng nhập tiêu đề bài viết'); inTitle.focus(); return; }
+    const plain = stripHtml(bodyEd.innerHTML);
+    if (!plain) { showToast('Hãy viết nội dung bài blog trước khi đăng'); bodyEd.focus(); return; }
 
-    const pal = PALETTES[state.paletteIdx] || PALETTES[0];
-    const totalWords = state.chapters.reduce((s, c) => {
-      const plain = stripHtml(c.text);
-      return s + (plain ? plain.split(/\s+/).length : 0);
-    }, 0);
+    const u = window.OurStoryAuth ? OurStoryAuth.getUser() : null;
     const book = {
       id: state.id || ('user-' + Date.now()),
       isUserBook: true,
       title,
-      author: state.author.trim() || 'Tác giả Our Story',
-      category: state.category,
-      pages: Math.max(12, Math.round(totalWords / 180) + 12),
+      author: (u && u.name) || state.author || 'Tác giả OurStory',
+      category: state.category || 'Tản văn',
+      pages: Math.max(12, Math.round(plain.split(/\s+/).length / 180) + 12),
       year: new Date().getFullYear(),
       score: 5.0,
       reads: 1,
       hot: false,
-      cover: pal.cover,
-      spine: pal.spine,
-      endpaper: pal.endpaper,
+      cover: '#1f4a3a',
+      spine: '#163629',
+      endpaper: '#efe6d4',
       coverDataUrl: state.coverDataUrl || '',
       affiliateUrls: state.affiliateUrls.slice(),
-      tags: state.tags.split(',').map(t => t.trim()).filter(Boolean),
-      note: state.note.trim() || validChapters[0].body[0].slice(0, 120) + '…',
-      chapters: validChapters
+      tags: inTags.value.split(',').map(t => t.trim()).filter(Boolean),
+      note: inNote.value.trim() || plain.slice(0, 120) + '…',
+      chapters: [{ title, html: bodyEd.innerHTML, body: [plain] }]
     };
     OurStory.saveUserBook(book);
     if (!editId) OurStory.clearDraft();
-    showToast(editId ? 'Đã cập nhật tác phẩm!' : 'Xuất bản thành công!');
+    showToast(editId ? 'Đã cập nhật bài viết!' : 'Đăng bài thành công!');
     setTimeout(() => { location.href = `reader.html?id=${book.id}`; }, 650);
   });
-
-  renderSwatches();
-  syncPreview();
-  renderAffList();
-  renderChapters();
 })();
 </script>
 <script src="auth.js"></script>
 </body>
 </html>
-
-
-
-
